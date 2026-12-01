@@ -1,134 +1,123 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareerFlow — Application Pipeline</title>
-    <meta name="description" content="Track your job applications, interview rounds, and offers in an offline-first workspace.">
+    <title>CareerFlow — Job Application Tracker</title>
+    <meta name="description" content="Track job applications, interview rounds, and offers in an offline-first workspace.">
     <!-- PWA Tags -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" id="themeColorMeta" content="#05070a">
+    <meta name="theme-color" id="themeColorMeta" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="CareerFlow">
     <link rel="apple-touch-icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230c1018' stroke='%2317d4b8' stroke-width='4' x='4' y='4' width='92' height='92' rx='22'/><path d='M28 34h44M28 50h30M28 66h38' stroke='%2317d4b8' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='6' fill='%2317d4b8'/></svg>">
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f172a' width='100' height='100' rx='22'/><path d='M30 34h40M30 50h26M30 66h34' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='5' fill='%233b82f6'/></svg>">
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230c1018' stroke='%2317d4b8' stroke-width='4' x='4' y='4' width='92' height='92' rx='22'/><path d='M28 34h44M28 50h30M28 66h38' stroke='%2317d4b8' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='6' fill='%2317d4b8'/></svg>">
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f172a' width='100' height='100' rx='22'/><path d='M30 34h40M30 50h26M30 66h34' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='5' fill='%233b82f6'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ===== Architectural Obsidian / Warm Alabaster Tokens ===== */
+        /* ===== Production Design Tokens (Light / Neutral Slate Dark) ===== */
         :root {
             color-scheme: light;
-            --color-primary: #0f766e;
-            --color-primary-hover: #0d5e58;
+            --color-primary: #0f172a;
+            --color-primary-hover: #1e293b;
             --color-primary-contrast: #ffffff;
-            --color-primary-light: rgba(15, 118, 110, 0.10);
-            --color-primary-ring: rgba(15, 118, 110, 0.22);
+            --color-accent: #2563eb;
+            --color-accent-subtle: #eff6ff;
+            --color-primary-light: rgba(37, 99, 235, 0.12);
+            --color-primary-ring: rgba(37, 99, 235, 0.28);
 
-            --color-bg: #f4f3ee;
+            --color-bg: #f8fafc;
             --color-surface: #ffffff;
-            --color-surface-raised: #ebe9e1;
+            --color-surface-subtle: #f1f5f9;
+            --color-surface-raised: #f1f5f9;
             --color-surface-elevated: #ffffff;
-            --color-overlay: rgba(17, 19, 24, 0.56);
+            --color-overlay: rgba(15, 23, 42, 0.48);
 
-            --color-text: #111318;
-            --color-text-secondary: #4b5162;
-            --color-text-tertiary: #747b8e;
+            --color-text: #0f172a;
+            --color-text-secondary: #475569;
+            --color-text-tertiary: #64748b;
 
-            --color-border: rgba(17, 19, 24, 0.11);
-            --color-border-hover: rgba(17, 19, 24, 0.24);
-            --grid-line: rgba(17, 19, 24, 0.045);
-            --halo-color: rgba(15, 118, 110, 0.07);
+            --color-border: #e2e8f0;
+            --color-border-hover: #cbd5e1;
 
-            /* Status Tokens */
-            --color-wishlist: #0284c7;
-            --color-applied: #4f46e5;
-            --color-interview: #d97706;
-            --color-offer: #059669;
-            --color-accepted: #0f766e;
-            --color-rejected: #dc2626;
+            /* Semantic Status Tokens */
+            --color-wishlist: #0369a1;
+            --color-applied: #1d4ed8;
+            --color-interview: #b45309;
+            --color-offer: #047857;
+            --color-accepted: #15803d;
+            --color-rejected: #be123c;
 
             /* Shadows */
-            --shadow-button: 0 1px 2px rgba(17, 19, 24, 0.06);
-            --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 6px 18px rgba(17, 19, 24, 0.04);
-            --shadow-card-hover: 0 8px 26px rgba(17, 19, 24, 0.09), 0 1px 3px rgba(17, 19, 24, 0.06);
-            --shadow-modal: 0 24px 48px rgba(17, 19, 24, 0.18), 0 4px 12px rgba(17, 19, 24, 0.08);
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+            --shadow-modal: 0 20px 40px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
 
-            /* Spacing Scale */
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-size-xs: 12px;
+            --font-size-sm: 13px;
+            --font-size-base: 14px;
+
+            /* Spacing & Radii */
             --space-1: 4px;
             --space-2: 8px;
             --space-3: 12px;
             --space-4: 16px;
-            --space-5: 24px;
-            --space-6: 32px;
-            --space-7: 48px;
-            --space-8: 64px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 10px;
+            --radius-xl: 12px;
 
-            /* Typography */
-            --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-serif: 'Instrument Serif', Georgia, serif;
-            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-            --font-size-xs: 12px;
-            --font-size-sm: 14px;
-            --font-size-base: 15px;
-            --font-size-lg: 18px;
-            --font-size-xl: 24px;
-            --font-size-2xl: 32px;
-
-            --line-height-tight: 1.2;
-            --line-height-base: 1.5;
-            --line-height-relaxed: 1.6;
-
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 20px;
-
-            --transition-fast: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
-            --transition-base: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+            --transition-fast: 0.14s ease;
         }
 
         [data-theme="dark"] {
             color-scheme: dark;
-            --color-primary: #17d4b8;
-            --color-primary-hover: #2be5c9;
-            --color-primary-contrast: #041512;
-            --color-primary-light: rgba(23, 212, 184, 0.12);
-            --color-primary-ring: rgba(23, 212, 184, 0.25);
+            --color-primary: #f8fafc;
+            --color-primary-hover: #e2e8f0;
+            --color-primary-contrast: #09090b;
+            --color-accent: #3b82f6;
+            --color-accent-subtle: rgba(59, 130, 246, 0.14);
+            --color-primary-light: rgba(59, 130, 246, 0.16);
+            --color-primary-ring: rgba(59, 130, 246, 0.35);
 
-            --color-bg: #05070a;
-            --color-surface: #0c1018;
-            --color-surface-raised: #131926;
-            --color-surface-elevated: #171f2e;
-            --color-overlay: rgba(3, 5, 9, 0.76);
+            --color-bg: #09090b;
+            --color-surface: #111114;
+            --color-surface-subtle: #18181b;
+            --color-surface-raised: #18181b;
+            --color-surface-elevated: #1c1c20;
+            --color-overlay: rgba(0, 0, 0, 0.7);
 
-            --color-text: #f0f3f8;
-            --color-text-secondary: #9aa4b8;
-            --color-text-tertiary: #667187;
+            --color-text: #fafafa;
+            --color-text-secondary: #a1a1aa;
+            --color-text-tertiary: #71717a;
 
-            --color-border: rgba(255, 255, 255, 0.09);
-            --color-border-hover: rgba(255, 255, 255, 0.20);
-            --grid-line: rgba(255, 255, 255, 0.032);
-            --halo-color: rgba(23, 212, 184, 0.08);
+            --color-border: #27272a;
+            --color-border-hover: #3f3f46;
 
             --color-wishlist: #38bdf8;
-            --color-applied: #818cf8;
-            --color-interview: #f59e0b;
-            --color-offer: #10b981;
-            --color-accepted: #17d4b8;
+            --color-applied: #60a5fa;
+            --color-interview: #fbbf24;
+            --color-offer: #34d399;
+            --color-accepted: #4ade80;
             --color-rejected: #fb7185;
 
-            --shadow-button: 0 1px 2px rgba(0, 0, 0, 0.35);
-            --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.36);
-            --shadow-card-hover: 0 1px 0 rgba(23, 212, 184, 0.14) inset, 0 14px 32px rgba(0, 0, 0, 0.55);
-            --shadow-modal: 0 28px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.36);
+            --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px #27272a;
         }
 
-        /* ===== Reset ===== */
+        /* ===== Base Reset ===== */
         *,
         *::before,
         *::after {
@@ -146,50 +135,12 @@
             font-size: var(--font-size-base);
             background: var(--color-bg);
             color: var(--color-text);
-            line-height: var(--line-height-base);
+            line-height: 1.5;
             min-height: 100vh;
+            font-variant-numeric: tabular-nums;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            position: relative;
             overflow-x: clip;
-            transition: background-color var(--transition-base), color var(--transition-base);
-        }
-
-        /* Subtle Architectural Coordinate Grid Behind Workspace */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                radial-gradient(ellipse 70% 45% at 50% -10%, var(--halo-color), transparent 70%),
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-            background-size: 100% 100%, 48px 48px, 48px 48px;
-        }
-
-        /* ===== Animations ===== */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes cardEntrance {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         @keyframes spin {
@@ -202,127 +153,21 @@
             display: none !important;
         }
 
-        /* ===== Brand Mark ===== */
-        .brand-mark {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--color-primary-light);
-            border: 1px solid var(--color-primary-ring);
-            color: var(--color-primary);
-            flex-shrink: 0;
-        }
-
-        .brand-lockup {
-            display: flex;
-            align-items: center;
-            gap: var(--space-3);
-            min-width: 0;
-        }
-
-        .brand-titles {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-        }
-
-        .brand-heading {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        h1 {
-            font-size: 20px;
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.025em;
-            color: var(--color-text);
-        }
-
-        .brand-serif {
-            font-family: var(--font-serif);
-            font-weight: 400;
-            font-style: italic;
-            font-size: 25px;
-            letter-spacing: -0.01em;
-            color: var(--color-primary);
-        }
-
-        .brand-sub {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--color-text-tertiary);
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        /* ===== Connection / Sync Pill ===== */
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            border: 1px solid var(--color-border);
-            background: var(--color-surface-raised);
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 500;
-            color: var(--color-text-secondary);
-            white-space: nowrap;
-        }
-
-        .status-pill-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--color-accepted);
-            box-shadow: 0 0 0 2px rgba(23, 212, 184, 0.18);
-        }
-
-        .status-pill.is-online .status-pill-dot {
-            background: var(--color-offer);
-            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-        }
-
-        .status-pill.is-pending .status-pill-dot {
-            background: var(--color-interview);
-            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
-        }
-
-        .status-pill.is-offline .status-pill-dot {
-            background: var(--color-rejected);
-            box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.2);
-        }
-
-        .status-pill.is-offline {
-            color: var(--color-rejected);
-        }
-
         /* ===== Buttons ===== */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: var(--space-2);
-            min-height: 40px;
-            min-width: 40px;
-            padding: 0 var(--space-4);
+            gap: 6px;
+            height: 36px;
+            padding: 0 14px;
             border: 1px solid transparent;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             font-family: inherit;
             font-size: 13px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            font-weight: 500;
             cursor: pointer;
-            transition: all var(--transition-fast);
-            box-shadow: var(--shadow-button);
+            transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
             white-space: nowrap;
         }
 
@@ -330,10 +175,6 @@
             width: 15px;
             height: 15px;
             flex-shrink: 0;
-        }
-
-        .btn:active:not(:disabled) {
-            transform: translateY(1px);
         }
 
         .btn:disabled {
@@ -345,23 +186,23 @@
             background: var(--color-primary);
             color: var(--color-primary-contrast);
             border-color: var(--color-primary);
+            box-shadow: var(--shadow-xs);
         }
 
         .btn-primary:hover:not(:disabled) {
             background: var(--color-primary-hover);
             border-color: var(--color-primary-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px var(--color-primary-light);
         }
 
         .btn-secondary {
             background: var(--color-surface);
             color: var(--color-text);
             border-color: var(--color-border);
+            box-shadow: var(--shadow-xs);
         }
 
         .btn-secondary:hover:not(:disabled) {
-            background: var(--color-surface-raised);
+            background: var(--color-surface-subtle);
             border-color: var(--color-border-hover);
         }
 
@@ -378,43 +219,57 @@
 
         .btn-icon {
             padding: 0;
-            width: 38px;
-            min-width: 38px;
-            height: 38px;
-            min-height: 38px;
+            width: 34px;
+            height: 34px;
             background: var(--color-surface);
             color: var(--color-text-secondary);
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            box-shadow: none;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xs);
         }
 
         .btn-icon:hover:not(:disabled) {
-            background: var(--color-surface-raised);
+            background: var(--color-surface-subtle);
             border-color: var(--color-border-hover);
             color: var(--color-text);
         }
 
-        .btn-icon.is-syncing svg {
-            animation: spin 0.9s linear infinite;
-            color: var(--color-primary);
+        .btn-icon-ghost {
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            color: var(--color-text-tertiary);
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            box-shadow: none;
+        }
+
+        .btn-icon-ghost:hover:not(:disabled) {
+            background: var(--color-surface-subtle);
+            color: var(--color-text);
+            border-color: var(--color-border);
         }
 
         .btn-icon-danger:hover:not(:disabled) {
             color: var(--color-rejected);
-            border-color: rgba(244, 63, 94, 0.35);
-            background: rgba(244, 63, 94, 0.08);
+            background: rgba(225, 29, 72, 0.08);
+            border-color: rgba(225, 29, 72, 0.24);
         }
 
-        /* ===== Auth Page ===== */
+        .btn-icon.is-syncing svg {
+            animation: spin 0.85s linear infinite;
+            color: var(--color-accent);
+        }
+
+        /* ===== Auth Screen ===== */
         .auth-container {
-            position: relative;
-            z-index: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: var(--space-5);
+            padding: 24px;
+            position: relative;
         }
 
         .auth-theme-float {
@@ -426,105 +281,68 @@
 
         .auth-card {
             width: 100%;
-            max-width: 420px;
+            max-width: 396px;
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-modal);
-            padding: 32px;
-            position: relative;
-            animation: fadeInUp 0.25s ease-out;
-        }
-
-        .auth-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 24px;
-            right: 24px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
-            opacity: 0.55;
-        }
-
-        .auth-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            border: 1px solid var(--color-border);
-            background: var(--color-surface-raised);
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--color-text-secondary);
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            margin-bottom: var(--space-4);
-        }
-
-        .auth-eyebrow-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--color-primary);
+            box-shadow: var(--shadow-md);
+            padding: 28px;
         }
 
         .auth-logo {
-            margin-bottom: var(--space-5);
+            margin-bottom: 20px;
         }
 
         .auth-logo-row {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: var(--space-2);
+            gap: 10px;
+            margin-bottom: 8px;
         }
 
         .auth-logo-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: var(--color-primary-light);
-            border: 1px solid var(--color-primary-ring);
-            color: var(--color-primary);
+            background: var(--color-primary);
+            color: var(--color-primary-contrast);
             flex-shrink: 0;
         }
 
         .auth-logo h1 {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -0.03em;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
         }
 
         .auth-logo p {
-            font-size: var(--font-size-sm);
+            font-size: 13px;
             color: var(--color-text-secondary);
-            line-height: 1.5;
         }
 
         .auth-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4px;
-            background: var(--color-surface-raised);
+            background: var(--color-surface-subtle);
             border: 1px solid var(--color-border);
-            border-radius: 10px;
-            padding: 4px;
-            margin-bottom: var(--space-5);
+            border-radius: var(--radius-md);
+            padding: 3px;
+            margin-bottom: 18px;
         }
 
         .auth-tab {
-            padding: 9px 12px;
+            padding: 7px 12px;
             background: transparent;
             border: none;
-            border-radius: 7px;
+            border-radius: 6px;
             font-family: inherit;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             color: var(--color-text-secondary);
             transition: all var(--transition-fast);
@@ -533,17 +351,16 @@
         .auth-tab.active {
             background: var(--color-surface);
             color: var(--color-text);
-            box-shadow: var(--shadow-button);
-            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-xs);
         }
 
         .auth-error {
-            background: rgba(244, 63, 94, 0.1);
+            background: rgba(225, 29, 72, 0.08);
             color: var(--color-rejected);
-            padding: var(--space-3) var(--space-4);
-            border-radius: var(--radius-sm);
-            border: 1px solid rgba(244, 63, 94, 0.25);
-            margin-bottom: var(--space-4);
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(225, 29, 72, 0.25);
+            margin-bottom: 16px;
             font-size: 13px;
             display: none;
         }
@@ -552,24 +369,12 @@
             display: block;
         }
 
-        .auth-footnote {
-            margin-top: var(--space-4);
-            padding-top: var(--space-4);
-            border-top: 1px solid var(--color-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--color-text-tertiary);
-        }
-
         /* ===== PIN Input ===== */
         .pin-label {
             display: block;
             font-size: 13px;
-            font-weight: 600;
-            margin-bottom: var(--space-2);
+            font-weight: 500;
+            margin-bottom: 6px;
             color: var(--color-text-secondary);
         }
 
@@ -577,172 +382,262 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
-            margin-bottom: var(--space-5);
+            margin-bottom: 18px;
         }
 
         .pin-input {
             width: 100%;
-            height: 56px;
+            height: 48px;
             text-align: center;
-            font-family: var(--font-mono);
-            font-size: 22px;
+            font-family: inherit;
+            font-size: 18px;
             font-weight: 600;
             color: var(--color-text);
             border: 1px solid var(--color-border);
-            border-radius: 10px;
+            border-radius: var(--radius-md);
             background: var(--color-bg);
-            transition: all var(--transition-fast);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
         }
 
         .pin-input:focus {
             outline: none;
-            border-color: var(--color-primary);
+            border-color: var(--color-accent);
             background: var(--color-surface);
             box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
-        /* ===== Dashboard Shell ===== */
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 24px 20px 64px;
-            animation: fadeInUp 0.28s ease-out;
+        /* ===== Sticky Top Navigation Bar ===== */
+        .topbar {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 30;
         }
 
-        header {
+        .topbar-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 12px 24px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: var(--space-4);
-            margin-bottom: var(--space-5);
-            padding: 14px 18px;
-            border-radius: var(--radius-lg);
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            box-shadow: var(--shadow-card);
-            position: relative;
+            justify-content: space-between;
+            gap: 16px;
         }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            color: var(--color-primary-contrast);
+            flex-shrink: 0;
+        }
+
+        .brand-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--color-text);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--color-surface-subtle);
+            border: 1px solid var(--color-border);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+
+        .status-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .status-pill.is-online .status-pill-dot { background: #10b981; }
+        .status-pill.is-pending .status-pill-dot { background: #f59e0b; }
+        .status-pill.is-offline .status-pill-dot { background: #ef4444; }
+        .status-pill.is-offline { color: var(--color-rejected); }
 
         .header-actions {
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
         }
 
-        /* ===== Stats Pipeline Strip ===== */
-        .stats-bar {
+        /* ===== Workspace Container ===== */
+        .workspace {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 24px 24px 56px;
+        }
+
+        .workspace-header {
             display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: var(--space-4);
         }
 
-        .stats-bar:empty {
+        .workspace-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+        }
+
+        .workspace-subtitle {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        /* ===== KPI Summary Grid ===== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .kpi-grid:empty {
             display: none;
         }
 
-        .stat {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 12px;
+        .kpi-card {
             background: var(--color-surface);
             border: 1px solid var(--color-border);
-            border-radius: 999px;
-            font-size: 13px;
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-xs);
+            text-align: left;
             cursor: pointer;
-            transition: all var(--transition-fast);
             font-family: inherit;
-            color: var(--color-text);
+            transition: border-color var(--transition-fast), background-color var(--transition-fast);
         }
 
-        .stat:hover {
+        .kpi-card:hover {
             border-color: var(--color-border-hover);
-            background: var(--color-surface-raised);
         }
 
-        .stat.is-active {
-            border-color: var(--color-primary);
-            background: var(--color-primary-light);
+        .kpi-card.is-active {
+            border-color: var(--color-accent);
+            background: var(--color-accent-subtle);
         }
 
-        .stat-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .stat-count {
-            font-family: var(--font-mono);
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--color-text);
-        }
-
-        .stat-label {
+        .kpi-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             font-size: 12px;
             font-weight: 500;
             color: var(--color-text-secondary);
-            text-transform: capitalize;
+            margin-bottom: 6px;
         }
 
-        /* ===== Analytics Panel ===== */
+        .kpi-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+            line-height: 1.2;
+        }
+
+        .kpi-meta {
+            margin-top: 3px;
+            font-size: 12px;
+            color: var(--color-text-tertiary);
+        }
+
+        /* ===== Activity Chart Card ===== */
         .analytics-card {
-            margin-bottom: var(--space-4);
-            padding: 18px 20px;
+            margin-bottom: 16px;
+            padding: 16px 18px;
             background: var(--color-surface);
             border-radius: var(--radius-lg);
             border: 1px solid var(--color-border);
-            box-shadow: var(--shadow-card);
+            box-shadow: var(--shadow-xs);
         }
 
         .analytics-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: var(--space-3);
-            margin-bottom: var(--space-4);
+            gap: 12px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
         }
 
         .analytics-title-group {
             display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .analytics-kicker {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--color-primary);
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .analytics-card h3 {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
-            margin: 0;
-            letter-spacing: -0.01em;
+            color: var(--color-text);
+        }
+
+        .chart-legend {
+            display: inline-flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .chart-legend strong {
+            color: var(--color-text);
+            font-weight: 600;
         }
 
         .period-group {
             display: inline-flex;
-            gap: 3px;
-            padding: 3px;
-            background: var(--color-surface-raised);
+            gap: 2px;
+            padding: 2px;
+            background: var(--color-surface-subtle);
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
         }
 
         .chart-period-btn {
-            padding: 5px 11px;
-            font-family: var(--font-mono);
-            font-size: 11px;
+            padding: 4px 10px;
+            font-family: inherit;
+            font-size: 12px;
             font-weight: 500;
             border-radius: 6px;
             border: none;
@@ -757,25 +652,23 @@
         }
 
         .chart-period-btn.active {
-            background: var(--color-primary);
-            color: var(--color-primary-contrast);
+            background: var(--color-surface);
+            color: var(--color-text);
             font-weight: 600;
+            box-shadow: var(--shadow-xs);
         }
 
         .cf-chart-area {
             width: 100%;
-            min-height: 132px;
-            position: relative;
         }
 
         .cf-chart-empty {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 132px;
+            height: 76px;
             border: 1px dashed var(--color-border);
-            border-radius: var(--radius-sm);
-            font-family: var(--font-mono);
+            border-radius: var(--radius-md);
             font-size: 12px;
             color: var(--color-text-tertiary);
         }
@@ -784,116 +677,138 @@
             display: grid;
             grid-auto-flow: column;
             grid-auto-columns: 1fr;
-            gap: 10px;
+            gap: 12px;
             align-items: end;
-            height: 132px;
-            padding-top: 22px;
-            border-bottom: 1px solid var(--color-border);
-            position: relative;
-        }
-
-        .cf-chart-bars::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 50%;
-            border-top: 1px dashed var(--color-border);
-            pointer-events: none;
+            padding-top: 4px;
         }
 
         .cf-chart-col {
             display: flex;
             flex-direction: column;
             align-items: center;
-            height: 100%;
-            justify-content: flex-end;
             gap: 6px;
             min-width: 0;
-            position: relative;
-            z-index: 1;
         }
 
         .cf-chart-track {
             width: 100%;
-            max-width: 44px;
-            height: 82px;
+            max-width: 36px;
+            height: 64px;
+            background: var(--color-surface-subtle);
+            border-radius: 5px;
             display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
+            align-items: flex-end;
+            overflow: hidden;
             position: relative;
-        }
-
-        .cf-chart-count {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--color-text-secondary);
-            margin-bottom: 4px;
-            line-height: 1;
         }
 
         .cf-chart-bar {
             width: 100%;
-            min-height: 3px;
-            border-radius: 5px 5px 2px 2px;
-            background: linear-gradient(180deg, var(--color-primary), var(--color-primary-light));
-            border: 1px solid var(--color-primary-ring);
-            transition: height 0.25s ease, filter 0.15s ease;
+            border-radius: 4px 4px 0 0;
+            background: var(--color-accent);
+            transition: height 0.25s ease, opacity 0.15s ease;
         }
 
         .cf-chart-bar.is-zero {
-            height: 3px !important;
-            background: var(--color-border);
-            border-color: transparent;
+            height: 0 !important;
         }
 
         .cf-chart-col:hover .cf-chart-bar:not(.is-zero) {
-            filter: brightness(1.12);
+            opacity: 0.85;
         }
 
-        .cf-chart-label {
-            font-family: var(--font-mono);
+        .cf-chart-label-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
             font-size: 11px;
             color: var(--color-text-tertiary);
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
-            padding-bottom: 6px;
         }
 
-        .chart-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 12px;
-            font-family: var(--font-mono);
-            font-size: 12px;
+        .cf-chart-count {
+            font-weight: 600;
             color: var(--color-text-secondary);
         }
 
-        .chart-legend strong {
+        /* ===== Pipeline Tabs + Filter Toolbar ===== */
+        .stage-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 1px;
+        }
+
+        .stage-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .stage-tabs:empty {
+            display: none;
+        }
+
+        .stage-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .stage-tab:hover {
             color: var(--color-text);
         }
 
-        /* ===== Filter & Search Toolbar ===== */
+        .stage-tab.is-active {
+            color: var(--color-text);
+            font-weight: 600;
+            border-bottom-color: var(--color-accent);
+        }
+
+        .stage-tab-count {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--color-surface-subtle);
+            color: var(--color-text-secondary);
+        }
+
+        .stage-tab.is-active .stage-tab-count {
+            background: var(--color-accent-subtle);
+            color: var(--color-accent);
+        }
+
         .toolbar {
-            display: grid;
-            grid-template-columns: 1fr auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 10px;
-            margin-bottom: var(--space-4);
+            margin-bottom: 14px;
         }
 
         .search-wrap {
             position: relative;
+            flex: 1;
             min-width: 0;
         }
 
         .search-icon {
             position: absolute;
-            left: 13px;
+            left: 11px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--color-text-tertiary);
@@ -908,15 +823,16 @@
 
         .search-input {
             width: 100%;
-            min-height: 42px;
-            padding: 0 14px 0 38px;
+            height: 36px;
+            padding: 0 12px 0 34px;
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             background: var(--color-surface);
             font-family: inherit;
             font-size: 13px;
             color: var(--color-text);
-            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-xs);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
         }
 
         .search-input::placeholder {
@@ -929,48 +845,50 @@
 
         .search-input:focus {
             outline: none;
-            border-color: var(--color-primary);
+            border-color: var(--color-accent);
             box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
         .controls {
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .select-wrap {
             position: relative;
         }
 
-        select {
+        .select-wrap select {
             appearance: none;
-            min-height: 42px;
-            padding: 0 34px 0 12px;
+            height: 36px;
+            padding: 0 30px 0 11px;
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             background: var(--color-surface);
             font-family: inherit;
             font-size: 13px;
             font-weight: 500;
             color: var(--color-text);
             cursor: pointer;
-            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-xs);
+            transition: border-color var(--transition-fast);
         }
 
-        select:hover {
+        .select-wrap select:hover {
             border-color: var(--color-border-hover);
         }
 
-        select:focus {
+        .select-wrap select:focus {
             outline: none;
-            border-color: var(--color-primary);
+            border-color: var(--color-accent);
             box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
         .select-wrap::after {
             content: '';
             position: absolute;
-            right: 12px;
+            right: 11px;
             top: 50%;
             transform: translateY(-50%);
             width: 0;
@@ -981,77 +899,66 @@
             pointer-events: none;
         }
 
-        /* ===== Application Cards ===== */
+        /* ===== Unified Applications List Surface ===== */
         .app-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xs);
+            overflow: hidden;
+        }
+
+        .app-list:empty {
+            display: none;
         }
 
         .app-card {
-            --mouse-x: 50%;
-            --mouse-y: 50%;
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: var(--space-4);
-            padding: 18px 20px;
-            background: var(--color-surface);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-card);
-            border: 1px solid var(--color-border);
-            position: relative;
-            overflow: hidden;
-            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
-            animation: cardEntrance 0.25s ease-out backwards;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 16px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--color-border);
+            transition: background-color var(--transition-fast);
         }
 
-        .app-card.interview-highlight {
-            border-color: rgba(245, 158, 11, 0.35);
+        .app-card:last-child {
+            border-bottom: none;
         }
 
         .app-card:hover {
-            box-shadow: var(--shadow-card-hover);
-            transform: translateY(-1px);
-            border-color: var(--color-border-hover);
-            background:
-                radial-gradient(520px circle at var(--mouse-x) var(--mouse-y),
-                    var(--color-primary-light) 0%,
-                    transparent 45%),
-                var(--color-surface);
+            background: var(--color-surface-subtle);
         }
 
         .app-card-main {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             min-width: 0;
         }
 
-        .app-card-head {
+        .app-card-title-row {
             display: flex;
             align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
             flex-wrap: wrap;
+            gap: 6px 10px;
         }
 
         .app-company {
-            font-size: 17px;
-            font-weight: 700;
-            line-height: 1.25;
-            letter-spacing: -0.02em;
+            font-size: 15px;
+            font-weight: 600;
             color: var(--color-text);
-            word-break: break-word;
+            letter-spacing: -0.01em;
+        }
+
+        .app-title-sep {
+            color: var(--color-text-tertiary);
+            font-size: 13px;
         }
 
         .app-position {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
             font-size: 14px;
-            color: var(--color-text-secondary);
             font-weight: 500;
+            color: var(--color-text-secondary);
         }
 
         .app-location {
@@ -1060,7 +967,6 @@
             gap: 4px;
             font-size: 12px;
             color: var(--color-text-tertiary);
-            font-weight: 400;
         }
 
         .app-location svg,
@@ -1075,32 +981,29 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px 14px;
-            margin-top: 2px;
+            gap: 8px 14px;
             font-size: 12px;
         }
 
         .app-meta-item {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            font-family: var(--font-mono);
-            font-size: 11px;
+            gap: 4px;
             color: var(--color-text-tertiary);
         }
 
         .app-meta-item.is-deadline {
             color: var(--color-interview);
+            font-weight: 500;
         }
 
         .meta-link {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            color: var(--color-primary);
+            color: var(--color-accent);
             text-decoration: none;
-            font-weight: 600;
-            font-size: 12px;
+            font-weight: 500;
         }
 
         .meta-link:hover {
@@ -1108,7 +1011,7 @@
         }
 
         .app-tags {
-            display: flex;
+            display: inline-flex;
             flex-wrap: wrap;
             gap: 6px;
         }
@@ -1117,53 +1020,43 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            border: 1px solid var(--color-border);
-            background: var(--color-surface-raised);
-            font-family: var(--font-mono);
+            padding: 1px 8px;
+            border-radius: 4px;
+            background: var(--color-surface-subtle);
             font-size: 11px;
+            font-weight: 500;
             color: var(--color-text-secondary);
-            text-transform: capitalize;
         }
 
         .tag-chip-dot {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
         }
 
+        /* Clean quote-bar note without nested box chrome */
         .app-notes {
             margin-top: 4px;
-            padding: 10px 12px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--color-border);
-            background: var(--color-bg);
+            padding: 2px 0 2px 10px;
+            border-left: 2px solid var(--color-border-hover);
             font-size: 13px;
             color: var(--color-text-secondary);
-            line-height: 1.55;
+            line-height: 1.5;
             word-break: break-word;
         }
 
         .app-notes a {
-            color: var(--color-primary);
+            color: var(--color-accent);
         }
 
+        /* Interviews Timeline Strip */
         .app-interviews {
-            margin-top: 4px;
-            padding-top: 10px;
+            margin-top: 6px;
+            padding-top: 8px;
             border-top: 1px dashed var(--color-border);
             display: flex;
             flex-direction: column;
-            gap: 6px;
-        }
-
-        .app-interviews-title {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--color-text-tertiary);
+            gap: 4px;
         }
 
         .interview-row {
@@ -1171,36 +1064,28 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
-            padding: 6px 10px;
-            border-radius: var(--radius-sm);
-            background: var(--color-surface-raised);
-            border: 1px solid var(--color-border);
             font-size: 12px;
+            color: var(--color-text-secondary);
         }
 
         .interview-round-badge {
-            font-family: var(--font-mono);
             font-weight: 600;
             color: var(--color-text);
         }
 
         .interview-type-pill {
-            font-family: var(--font-mono);
             font-size: 11px;
-            padding: 1px 7px;
-            border-radius: 999px;
-            border: 1px solid var(--color-border);
-            background: var(--color-surface);
+            font-weight: 500;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: var(--color-surface-subtle);
             color: var(--color-text-secondary);
         }
 
         .interview-outcome {
-            margin-left: auto;
-            font-family: var(--font-mono);
             font-size: 11px;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
+            text-transform: capitalize;
         }
 
         .interview-outcome.is-passed { color: var(--color-offer); }
@@ -1212,16 +1097,15 @@
             border: none;
             color: var(--color-text-tertiary);
             cursor: pointer;
-            padding: 4px;
-            border-radius: 6px;
+            padding: 2px 4px;
+            border-radius: 4px;
             display: inline-flex;
             align-items: center;
-            transition: color var(--transition-fast), background var(--transition-fast);
         }
 
         .interview-del-btn:hover {
             color: var(--color-rejected);
-            background: rgba(244, 63, 94, 0.1);
+            background: rgba(225, 29, 72, 0.08);
         }
 
         .interview-del-btn svg {
@@ -1231,59 +1115,63 @@
 
         .app-card-actions {
             display: flex;
-            gap: 6px;
-            align-items: flex-start;
+            align-items: center;
+            gap: 4px;
+            align-self: flex-start;
         }
 
         /* Quick Status Select Pill */
         .quick-status-select {
-            min-height: 28px;
-            padding: 2px 26px 2px 10px;
+            height: 28px;
+            padding: 0 22px 0 9px;
             border-radius: 999px;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            border: 1px solid var(--color-border);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid transparent;
             cursor: pointer;
-            appearance: auto;
+            margin-right: 4px;
+        }
+
+        .quick-status-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--color-primary-ring);
         }
 
         .quick-status-select.status-wishlist {
-            background: rgba(2, 132, 199, 0.12);
+            background: rgba(3, 105, 161, 0.10);
             color: var(--color-wishlist);
-            border-color: rgba(56, 189, 248, 0.3);
+            border-color: rgba(3, 105, 161, 0.2);
         }
 
         .quick-status-select.status-applied {
-            background: rgba(79, 70, 229, 0.12);
+            background: rgba(37, 99, 235, 0.10);
             color: var(--color-applied);
-            border-color: rgba(129, 140, 248, 0.3);
+            border-color: rgba(37, 99, 235, 0.22);
         }
 
         .quick-status-select.status-interview {
-            background: rgba(245, 158, 11, 0.14);
+            background: rgba(217, 119, 6, 0.12);
             color: var(--color-interview);
-            border-color: rgba(245, 158, 11, 0.32);
+            border-color: rgba(217, 119, 6, 0.25);
         }
 
         .quick-status-select.status-offer {
-            background: rgba(16, 185, 129, 0.14);
+            background: rgba(5, 150, 105, 0.12);
             color: var(--color-offer);
-            border-color: rgba(16, 185, 129, 0.32);
+            border-color: rgba(5, 150, 105, 0.25);
         }
 
         .quick-status-select.status-accepted {
-            background: var(--color-primary-light);
+            background: rgba(21, 128, 61, 0.12);
             color: var(--color-accepted);
-            border-color: var(--color-primary-ring);
+            border-color: rgba(21, 128, 61, 0.25);
         }
 
         .quick-status-select.status-rejected {
-            background: rgba(244, 63, 94, 0.12);
+            background: rgba(225, 29, 72, 0.10);
             color: var(--color-rejected);
-            border-color: rgba(244, 63, 94, 0.3);
+            border-color: rgba(225, 29, 72, 0.22);
         }
 
         .dot-wishlist { background: var(--color-wishlist); }
@@ -1296,49 +1184,48 @@
         /* ===== Empty State ===== */
         .empty-state {
             text-align: center;
-            padding: var(--space-7) var(--space-5);
+            padding: 48px 24px;
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-card);
+            box-shadow: var(--shadow-xs);
         }
 
         .empty-state-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 56px;
-            height: 56px;
-            background: var(--color-primary-light);
-            border: 1px solid var(--color-primary-ring);
-            color: var(--color-primary);
-            border-radius: 14px;
-            margin-bottom: var(--space-4);
+            width: 44px;
+            height: 44px;
+            background: var(--color-surface-subtle);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            border-radius: 10px;
+            margin-bottom: 14px;
         }
 
         .empty-state-icon svg {
-            width: 24px;
-            height: 24px;
+            width: 20px;
+            height: 20px;
         }
 
         .empty-state h2 {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             color: var(--color-text);
         }
 
         .empty-state p {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--color-text-secondary);
-            margin-bottom: var(--space-5);
+            margin-bottom: 18px;
         }
 
         .loading {
             text-align: center;
-            padding: var(--space-6);
-            font-family: var(--font-mono);
-            font-size: 12px;
+            padding: 36px;
+            font-size: 13px;
             color: var(--color-text-tertiary);
         }
 
@@ -1348,12 +1235,11 @@
             position: fixed;
             inset: 0;
             background: var(--color-overlay);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(2px);
             z-index: 100;
             align-items: center;
             justify-content: center;
-            padding: var(--space-4);
+            padding: 16px;
         }
 
         .modal-backdrop.active {
@@ -1370,104 +1256,99 @@
             border: 1px solid var(--color-border);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-modal);
-            animation: fadeInUp 0.18s ease-out;
         }
 
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 20px;
+            padding: 14px 20px;
             border-bottom: 1px solid var(--color-border);
         }
 
         .modal-header h2 {
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 600;
-            letter-spacing: -0.015em;
         }
 
         .modal-body {
-            padding: 20px;
+            padding: 18px 20px;
         }
 
         .modal-footer {
             display: flex;
             justify-content: flex-end;
-            gap: 10px;
-            padding: 14px 20px;
+            gap: 8px;
+            padding: 12px 20px;
             border-top: 1px solid var(--color-border);
-            background: var(--color-surface-raised);
+            background: var(--color-surface-subtle);
             border-radius: 0 0 var(--radius-xl) var(--radius-xl);
         }
 
-        /* Confirm Modal */
         .confirm-modal {
             width: 100%;
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-xl);
-            padding: 28px 24px;
+            padding: 24px;
             max-width: 380px;
             text-align: center;
             box-shadow: var(--shadow-modal);
-            animation: fadeInUp 0.18s ease-out;
         }
 
         .confirm-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            margin: 0 auto 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            margin: 0 auto 12px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: rgba(244, 63, 94, 0.12);
-            border: 1px solid rgba(244, 63, 94, 0.25);
+            background: rgba(225, 29, 72, 0.1);
             color: var(--color-rejected);
         }
 
         .confirm-icon svg {
-            width: 22px;
-            height: 22px;
+            width: 18px;
+            height: 18px;
         }
 
         .confirm-title {
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 600;
             color: var(--color-text);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .confirm-details {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: 6px;
+            color: var(--color-text);
+            margin-bottom: 4px;
             word-break: break-word;
         }
 
         .confirm-message {
             font-size: 13px;
             color: var(--color-text-secondary);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .confirm-buttons {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
-        /* ===== Form ===== */
+        /* ===== Forms ===== */
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--color-text-secondary);
         }
 
@@ -1475,21 +1356,15 @@
         .form-group select,
         .form-group textarea {
             width: 100%;
-            min-height: 42px;
-            padding: 9px 12px;
+            min-height: 38px;
+            padding: 7px 11px;
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--color-text);
             background: var(--color-bg);
-            transition: all var(--transition-fast);
-        }
-
-        .form-group textarea {
-            min-height: 96px;
-            resize: vertical;
-            line-height: var(--line-height-relaxed);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
         }
 
         .form-group select {
@@ -1500,6 +1375,12 @@
         option {
             background: var(--color-surface);
             color: var(--color-text);
+        }
+
+        .form-group textarea {
+            min-height: 88px;
+            resize: vertical;
+            line-height: 1.5;
         }
 
         .form-group input:hover,
@@ -1513,7 +1394,7 @@
         .form-group textarea:focus {
             outline: none;
             background: var(--color-surface);
-            border-color: var(--color-primary);
+            border-color: var(--color-accent);
             box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
@@ -1531,7 +1412,7 @@
         .tags-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
             margin-top: 4px;
         }
 
@@ -1539,9 +1420,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 10px;
-            border-radius: 999px;
-            background: var(--color-surface-raised);
+            padding: 5px 10px;
+            border-radius: var(--radius-md);
+            background: var(--color-surface-subtle);
             border: 1px solid var(--color-border);
             cursor: pointer;
             font-size: 12px;
@@ -1557,29 +1438,25 @@
             min-height: 14px;
             margin: 0;
             padding: 0;
-            accent-color: var(--color-primary);
+            accent-color: var(--color-accent);
         }
 
         .tag-checkbox:has(input:checked) {
-            border-color: var(--color-primary);
-            background: var(--color-primary-light);
+            border-color: var(--color-accent);
+            background: var(--color-accent-subtle);
             color: var(--color-text);
         }
 
         .notes-preview-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-family: var(--font-mono);
-            font-size: 11px;
+            font-family: inherit;
+            font-size: 12px;
             font-weight: 500;
-            padding: 4px 9px;
+            padding: 3px 9px;
             border: 1px solid var(--color-border);
-            border-radius: 6px;
-            background: var(--color-surface-raised);
+            border-radius: var(--radius-sm);
+            background: var(--color-surface);
             color: var(--color-text-secondary);
             cursor: pointer;
-            transition: all var(--transition-fast);
         }
 
         .notes-preview-btn:hover {
@@ -1587,26 +1464,20 @@
             color: var(--color-text);
         }
 
-        .notes-preview-btn svg {
-            width: 12px;
-            height: 12px;
-        }
-
         .notes-preview-box {
             display: none;
-            min-height: 96px;
-            padding: 10px 12px;
+            min-height: 88px;
+            padding: 9px 11px;
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            background: var(--color-surface-raised);
+            border-radius: var(--radius-md);
+            background: var(--color-surface-subtle);
             font-size: 13px;
-            line-height: var(--line-height-relaxed);
+            line-height: 1.5;
         }
 
         .form-hint {
             display: block;
-            margin-top: 5px;
-            font-family: var(--font-mono);
+            margin-top: 4px;
             font-size: 11px;
             color: var(--color-text-tertiary);
         }
@@ -1614,62 +1485,63 @@
         /* ===== Toast ===== */
         .toast {
             position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(calc(100% + 40px));
+            bottom: 20px;
+            right: 20px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 11px 16px;
-            background: var(--color-surface-elevated);
-            color: var(--color-text);
-            border: 1px solid var(--color-border-hover);
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--color-primary);
+            color: var(--color-primary-contrast);
             border-radius: var(--radius-md);
             font-size: 13px;
             font-weight: 500;
             box-shadow: var(--shadow-modal);
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform: translateY(calc(100% + 32px));
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
             z-index: 200;
             max-width: calc(100vw - 32px);
         }
 
         .toast.visible {
-            transform: translateX(-50%) translateY(0);
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .toast.error {
-            background: #991b1b;
+            background: #dc2626;
             color: #ffffff;
-            border-color: rgba(254, 202, 202, 0.3);
         }
 
         .toast-undo {
-            padding: 5px 10px;
-            background: var(--color-primary-light);
-            border: 1px solid var(--color-primary-ring);
-            color: var(--color-primary);
-            border-radius: 6px;
+            padding: 3px 8px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: inherit;
+            border-radius: 5px;
             cursor: pointer;
-            font-family: var(--font-mono);
-            font-size: 11px;
+            font-family: inherit;
+            font-size: 12px;
             font-weight: 600;
         }
 
         /* ===== Pull Indicator ===== */
         .pull-indicator {
             position: fixed;
-            top: -50px;
+            top: -48px;
             left: 50%;
             transform: translateX(-50%);
             background: var(--color-surface);
             border: 1px solid var(--color-border);
-            padding: 8px 16px;
+            padding: 6px 14px;
             border-radius: 0 0 var(--radius-md) var(--radius-md);
-            box-shadow: var(--shadow-card);
-            font-family: var(--font-mono);
+            box-shadow: var(--shadow-sm);
             font-size: 12px;
             color: var(--color-text-secondary);
-            transition: top 0.25s ease;
+            transition: top 0.2s ease;
             z-index: 100;
         }
 
@@ -1678,9 +1550,14 @@
         }
 
         /* ===== Responsive ===== */
-        @media (max-width: 720px) {
+        @media (max-width: 760px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .toolbar {
-                grid-template-columns: 1fr;
+                flex-direction: column;
+                align-items: stretch;
             }
 
             .controls {
@@ -1694,19 +1571,15 @@
         }
 
         @media (max-width: 600px) {
-            .container {
-                padding: 14px 14px 48px;
-            }
-
-            header {
+            .topbar-inner {
+                padding: 12px 16px;
                 flex-direction: column;
                 align-items: stretch;
-                padding: 14px;
-                gap: 12px;
+                gap: 10px;
             }
 
             .header-actions {
-                justify-content: flex-start;
+                flex-wrap: wrap;
             }
 
             .header-actions #logoutBtn {
@@ -1717,7 +1590,11 @@
                 order: 2;
                 flex: 1 0 100%;
                 width: 100%;
-                min-height: 44px;
+                height: 38px;
+            }
+
+            .workspace {
+                padding: 16px 14px 48px;
             }
 
             .form-row {
@@ -1726,7 +1603,8 @@
 
             .app-card {
                 grid-template-columns: 1fr;
-                padding: 16px;
+                padding: 14px 16px;
+                gap: 12px;
             }
 
             .app-card-actions {
@@ -1735,13 +1613,18 @@
                 border-top: 1px solid var(--color-border);
             }
 
-            .auth-card {
-                padding: 24px 20px;
+            .app-card-actions .quick-status-select {
+                margin-right: auto;
             }
 
-            .auth-theme-float {
-                top: 14px;
-                right: 14px;
+            .toast {
+                left: 16px;
+                right: 16px;
+                justify-content: space-between;
+            }
+
+            .auth-card {
+                padding: 22px 18px;
             }
         }
     </style>
@@ -1752,18 +1635,17 @@
     <div class="auth-container" id="authView">
         <button class="btn btn-icon auth-theme-float" id="authThemeToggle" aria-label="Toggle theme" title="Toggle theme"></button>
         <div class="auth-card">
-            <div class="auth-eyebrow"><span class="auth-eyebrow-dot"></span>Offline-First · PIN Protected</div>
             <div class="auth-logo">
                 <div class="auth-logo-row">
                     <div class="auth-logo-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M4 7h16M4 12h10M4 17h13" />
                             <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
                         </svg>
                     </div>
-                    <h1>CareerFlow</h1>
+                    <h1>Sign in to CareerFlow</h1>
                 </div>
-                <p>Manage your job pipeline, interview stages, and cloud-synced application notes.</p>
+                <p>Track job applications, interview rounds, and notes in one workspace.</p>
             </div>
             <div class="auth-tabs">
                 <button type="button" class="auth-tab active" id="loginTab">Sign In</button>
@@ -1789,12 +1671,8 @@
                             data-pin="3" aria-label="PIN digit 4">
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; min-height: 44px;" id="authSubmit">Sign In</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; height: 40px;" id="authSubmit">Sign In</button>
             </form>
-            <div class="auth-footnote">
-                <span>IndexedDB + Cloud Sync</span>
-                <span>CareerFlow v2</span>
-            </div>
         </div>
     </div>
 
@@ -1802,115 +1680,124 @@
     <div class="pull-indicator" id="pullIndicator">Pull to refresh</div>
 
     <!-- App View -->
-    <div class="container hidden" id="appView">
-        <header>
-            <div class="brand-lockup">
-                <div class="brand-mark" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 7h16M4 12h10M4 17h13" />
-                        <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
-                    </svg>
-                </div>
-                <div class="brand-titles">
+    <div class="hidden" id="appView">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand-lockup">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 7h16M4 12h10M4 17h13" />
+                            <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
+                        </svg>
+                    </div>
                     <div class="brand-heading">
-                        <h1>Career<span class="brand-serif">Flow</span></h1>
+                        <span class="brand-name">CareerFlow</span>
                         <span id="statusIndicator" class="status-pill is-online"><span class="status-pill-dot"></span><span class="status-pill-text">Online</span></span>
                     </div>
-                    <span class="brand-sub">Application &amp; Interview Pipeline</span>
                 </div>
-            </div>
-            <div class="header-actions">
-                <button class="btn btn-icon" id="themeToggle" aria-label="Toggle theme" title="Toggle theme"></button>
-                <button class="btn btn-icon" id="exportBtn" aria-label="Export to CSV" title="Export to CSV">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                        <polyline points="7 10 12 15 17 10" />
-                        <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                </button>
-                <button class="btn btn-icon" id="syncBtn" aria-label="Sync Now" title="Sync Now">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="23 4 23 10 17 10" />
-                        <polyline points="1 20 1 14 7 14" />
-                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
-                    </svg>
-                </button>
-                <button class="btn btn-primary" id="addBtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="12" y1="5" x2="12" y2="19" />
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
-                    <span>Add Application</span>
-                </button>
-                <button class="btn btn-secondary" id="logoutBtn">Sign Out</button>
+                <div class="header-actions">
+                    <button class="btn btn-icon" id="themeToggle" aria-label="Toggle theme" title="Toggle theme"></button>
+                    <button class="btn btn-icon" id="exportBtn" aria-label="Export to CSV" title="Export to CSV">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-icon" id="syncBtn" aria-label="Sync Now" title="Sync Now">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10" />
+                            <polyline points="1 20 1 14 7 14" />
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-primary" id="addBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        <span>Add Application</span>
+                    </button>
+                    <button class="btn btn-secondary" id="logoutBtn">Sign Out</button>
+                </div>
             </div>
         </header>
 
-        <div class="stats-bar" id="statsBar"></div>
+        <main class="workspace">
+            <div class="workspace-header">
+                <h1 class="workspace-title">Applications</h1>
+                <span class="workspace-subtitle" id="workspaceSummary"></span>
+            </div>
 
-        <!-- Activity Analytics Section -->
-        <section id="analyticsSection" class="analytics-card" aria-label="Application activity">
-            <div class="analytics-head">
-                <div class="analytics-title-group">
-                    <span class="analytics-kicker">Velocity //</span>
-                    <h3>Application Activity</h3>
+            <!-- 4-Card KPI Summary Strip -->
+            <div class="kpi-grid" id="statsBar"></div>
+
+            <!-- Compact Activity Card -->
+            <section id="analyticsSection" class="analytics-card" aria-label="Application activity">
+                <div class="analytics-head">
+                    <div class="analytics-title-group">
+                        <h3>Activity</h3>
+                        <div id="chartLegend" class="chart-legend"></div>
+                    </div>
+                    <div class="period-group" role="tablist" aria-label="Chart timeframe">
+                        <button type="button" class="chart-period-btn" data-period="daily" onclick="setChartPeriod('daily')">Daily</button>
+                        <button type="button" class="chart-period-btn active" data-period="weekly" onclick="setChartPeriod('weekly')">Weekly</button>
+                        <button type="button" class="chart-period-btn" data-period="monthly" onclick="setChartPeriod('monthly')">Monthly</button>
+                    </div>
                 </div>
-                <div class="period-group" role="tablist" aria-label="Chart timeframe">
-                    <button type="button" class="chart-period-btn" data-period="daily" onclick="setChartPeriod('daily')">Daily</button>
-                    <button type="button" class="chart-period-btn active" data-period="weekly" onclick="setChartPeriod('weekly')">Weekly</button>
-                    <button type="button" class="chart-period-btn" data-period="monthly" onclick="setChartPeriod('monthly')">Monthly</button>
+                <div id="activityChart" class="cf-chart-area"></div>
+            </section>
+
+            <!-- Pipeline Stage Filter Tabs -->
+            <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="Filter by stage"></div>
+
+            <!-- Search & Controls -->
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search company, position, location, or notes...">
+                </div>
+                <div class="controls">
+                    <div class="select-wrap">
+                        <select id="filterStatus" aria-label="Filter by status">
+                            <option value="all">All Statuses</option>
+                            <option value="wishlist">Wishlist</option>
+                            <option value="applied">Applied</option>
+                            <option value="interview">Interview</option>
+                            <option value="offer">Offer</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="select-wrap">
+                        <select id="sortBy" aria-label="Sort applications">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="company">By Company</option>
+                        </select>
+                    </div>
                 </div>
             </div>
-            <div id="activityChart" class="cf-chart-area"></div>
-            <div id="chartLegend" class="chart-legend"></div>
-        </section>
 
-        <!-- Search & Filter Bar -->
-        <div class="toolbar">
-            <div class="search-wrap">
-                <span class="search-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8" />
-                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            <div class="loading" id="loading">Loading applications...</div>
+            <div class="app-list" id="appList"></div>
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M8 9h8M8 13h5" />
                     </svg>
-                </span>
-                <input type="text" id="searchInput" class="search-input" placeholder="Search company, role, location, or notes...">
-            </div>
-            <div class="controls">
-                <div class="select-wrap">
-                    <select id="filterStatus" aria-label="Filter by status">
-                        <option value="all">All Statuses</option>
-                        <option value="wishlist">Wishlist</option>
-                        <option value="applied">Applied</option>
-                        <option value="interview">Interview</option>
-                        <option value="offer">Offer</option>
-                        <option value="accepted">Accepted</option>
-                        <option value="rejected">Rejected</option>
-                    </select>
                 </div>
-                <div class="select-wrap">
-                    <select id="sortBy" aria-label="Sort applications">
-                        <option value="newest">Newest First</option>
-                        <option value="oldest">Oldest First</option>
-                        <option value="company">By Company</option>
-                    </select>
-                </div>
+                <h2>No applications found</h2>
+                <p>Add an application or adjust your active filters to see results.</p>
+                <button class="btn btn-primary" id="addBtnEmpty">Add Application</button>
             </div>
-        </div>
-
-        <div class="loading" id="loading">Loading pipeline...</div>
-        <div class="app-list" id="appList"></div>
-        <div class="empty-state hidden" id="emptyState">
-            <div class="empty-state-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="2" />
-                    <path d="M8 9h8M8 13h5" />
-                </svg>
-            </div>
-            <h2>No applications yet</h2>
-            <p>Start logging roles to visualize interview rounds and weekly velocity.</p>
-            <button class="btn btn-primary" id="addBtnEmpty">Add Your First Application</button>
-        </div>
+        </main>
     </div>
 
     <!-- Modal -->
@@ -1918,7 +1805,7 @@
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
                 <h2 id="modalTitle">Add Application</h2>
-                <button type="button" class="btn btn-icon" id="closeModal" aria-label="Close">
+                <button type="button" class="btn btn-icon-ghost" id="closeModal" aria-label="Close">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18" />
                         <line x1="6" y1="6" x2="18" y2="18" />
@@ -1979,7 +1866,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
                             <label for="notes" style="margin-bottom: 0;">Notes</label>
                             <button type="button" id="toggleNotesPreview" class="notes-preview-btn" onclick="toggleMarkdownPreview()">Preview</button>
                         </div>
@@ -2040,7 +1927,7 @@
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="interviewModalTitle">
             <div class="modal-header">
                 <h2 id="interviewModalTitle">Add Interview Round</h2>
-                <button type="button" class="btn btn-icon" id="closeInterviewModal" aria-label="Close">
+                <button type="button" class="btn btn-icon-ghost" id="closeInterviewModal" aria-label="Close">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18" />
                         <line x1="6" y1="6" x2="18" y2="18" />
@@ -2129,7 +2016,7 @@
             trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`
         };
 
-        // ===== Theme Toggle (defaults to Obsidian Dark, persists choice) =====
+        // ===== Theme Toggle (respects system preference, persists choice) =====
         const THEME_KEY = 'job_tracker_theme';
         const themeToggle = document.getElementById('themeToggle');
         const authThemeToggle = document.getElementById('authThemeToggle');
@@ -2138,7 +2025,7 @@
         function getPreferredTheme() {
             const saved = localStorage.getItem(THEME_KEY);
             if (saved === 'light' || saved === 'dark') return saved;
-            return 'dark';
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
 
         function setTheme(theme) {
@@ -2155,12 +2042,12 @@
                 authThemeToggle.title = titleText;
             }
             if (themeColorMeta) {
-                themeColorMeta.setAttribute('content', theme === 'dark' ? '#05070a' : '#f4f3ee');
+                themeColorMeta.setAttribute('content', theme === 'dark' ? '#09090b' : '#ffffff');
             }
         }
 
         function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
             setTheme(current === 'dark' ? 'light' : 'dark');
         }
 
@@ -2168,21 +2055,9 @@
         if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
         if (authThemeToggle) authThemeToggle.addEventListener('click', toggleTheme);
 
-        // ===== Premium Card Spotlight Effect (Mouse Tracking) =====
-        (function () {
-            const cardList = document.getElementById('appList');
-            if (cardList) {
-                cardList.addEventListener('mousemove', (e) => {
-                    const card = e.target.closest('.app-card');
-                    if (!card) return;
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    card.style.setProperty('--mouse-x', `${x}px`);
-                    card.style.setProperty('--mouse-y', `${y}px`);
-                });
-            }
-        })();
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!localStorage.getItem(THEME_KEY)) setTheme(e.matches ? 'dark' : 'light');
+        });
 
         // ===== Connection Status Indicator =====
         const statusIndicator = document.getElementById('statusIndicator');
@@ -2599,12 +2474,15 @@
         function generateId() { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); }); }
 
         const TAG_META = {
-            dream: { label: 'Dream Role', color: '#818cf8' },
-            referral: { label: 'Referral', color: '#38bdf8' },
-            remote: { label: 'Remote', color: '#10b981' },
-            urgent: { label: 'Urgent', color: '#fb7185' },
-            backup: { label: 'Backup', color: '#f59e0b' }
+            dream: { label: 'Dream Role', color: '#4f46e5' },
+            referral: { label: 'Referral', color: '#0284c7' },
+            remote: { label: 'Remote', color: '#059669' },
+            urgent: { label: 'Urgent', color: '#dc2626' },
+            backup: { label: 'Backup', color: '#d97706' }
         };
+
+        const stageTabs = document.getElementById('stageTabs');
+        const workspaceSummary = document.getElementById('workspaceSummary');
 
         function filterByStatus(status) {
             filterStatus.value = filterStatus.value === status && status !== 'all' ? 'all' : status;
@@ -2614,21 +2492,67 @@
 
         function render() { renderStats(); renderList(); renderActivityChart(); }
         function renderStats() {
+            if (workspaceSummary) {
+                workspaceSummary.textContent = applications.length
+                    ? `${applications.length} ${applications.length === 1 ? 'role' : 'roles'} tracked`
+                    : 'No roles logged yet';
+            }
             if (!applications.length) {
                 statsBar.innerHTML = '';
+                if (stageTabs) stageTabs.innerHTML = '';
                 return;
             }
             const counts = { wishlist: 0, applied: 0, interview: 0, offer: 0, accepted: 0, rejected: 0 };
             applications.forEach(app => {
                 if (counts[app.status] !== undefined) counts[app.status]++;
             });
+
             const current = filterStatus.value;
-            const totalChip = `<button type="button" class="stat ${current === 'all' ? 'is-active' : ''}" onclick="filterByStatus('all')"><span class="stat-dot dot-accepted"></span><span class="stat-count">${applications.length}</span><span class="stat-label">total</span></button>`;
-            const stageChips = Object.entries(counts)
-                .filter(([_, c]) => c > 0)
-                .map(([s, c]) => `<button type="button" class="stat ${current === s ? 'is-active' : ''}" onclick="filterByStatus('${s}')"><span class="stat-dot dot-${s}"></span><span class="stat-count">${c}</span><span class="stat-label">${s}</span></button>`)
-                .join('');
-            statsBar.innerHTML = totalChip + stageChips;
+            const activeCount = counts.wishlist + counts.applied + counts.interview;
+            const reachedInterviewOrFurther = counts.interview + counts.offer + counts.accepted;
+            const responseBase = applications.length - counts.wishlist;
+            const interviewRate = responseBase > 0 ? Math.round((reachedInterviewOrFurther / responseBase) * 100) : 0;
+            const totalOffers = counts.offer + counts.accepted;
+
+            statsBar.innerHTML = `
+                <button type="button" class="kpi-card stat ${current === 'all' ? 'is-active' : ''}" onclick="filterByStatus('all')">
+                    <span class="kpi-label"><span>Total Tracked</span><span class="kpi-dot dot-applied"></span></span>
+                    <div class="kpi-value">${applications.length}</div>
+                    <div class="kpi-meta">${activeCount} active in pipeline</div>
+                </button>
+                <button type="button" class="kpi-card stat ${current === 'applied' ? 'is-active' : ''}" onclick="filterByStatus('applied')">
+                    <span class="kpi-label"><span>Applied</span><span class="kpi-dot dot-wishlist"></span></span>
+                    <div class="kpi-value">${counts.applied}</div>
+                    <div class="kpi-meta">${counts.wishlist} saved in wishlist</div>
+                </button>
+                <button type="button" class="kpi-card stat ${current === 'interview' ? 'is-active' : ''}" onclick="filterByStatus('interview')">
+                    <span class="kpi-label"><span>Interviews</span><span class="kpi-dot dot-interview"></span></span>
+                    <div class="kpi-value">${counts.interview}</div>
+                    <div class="kpi-meta">${interviewRate}% response rate</div>
+                </button>
+                <button type="button" class="kpi-card stat ${current === 'offer' ? 'is-active' : ''}" onclick="filterByStatus('offer')">
+                    <span class="kpi-label"><span>Offers</span><span class="kpi-dot dot-offer"></span></span>
+                    <div class="kpi-value">${totalOffers}</div>
+                    <div class="kpi-meta">${counts.accepted} accepted</div>
+                </button>
+            `;
+
+            if (stageTabs) {
+                const labels = {
+                    wishlist: 'Wishlist',
+                    applied: 'Applied',
+                    interview: 'Interview',
+                    offer: 'Offer',
+                    accepted: 'Accepted',
+                    rejected: 'Rejected'
+                };
+                const allTab = `<button type="button" role="tab" aria-selected="${current === 'all'}" class="stage-tab ${current === 'all' ? 'is-active' : ''}" onclick="filterByStatus('all')">All <span class="stage-tab-count">${applications.length}</span></button>`;
+                const statusTabs = Object.entries(counts)
+                    .filter(([_, c]) => c > 0)
+                    .map(([s, c]) => `<button type="button" role="tab" aria-selected="${current === s}" class="stage-tab ${current === s ? 'is-active' : ''}" onclick="filterByStatus('${s}')">${labels[s]} <span class="stage-tab-count">${c}</span></button>`)
+                    .join('');
+                stageTabs.innerHTML = allTab + statusTabs;
+            }
         }
         async function renderList() {
             const filter = filterStatus.value, sort = sortBy.value;
@@ -2661,15 +2585,15 @@
                 const showInterviews = ['interview', 'offer', 'accepted'].includes(app.status) && interviews.length > 0;
                 const interviewsHtml = showInterviews ? `
                     <div class="app-interviews">
-                        <div class="app-interviews-title">Interview Rounds (${interviews.length})</div>
                         ${interviews.map(i => {
                             const outcomeKey = i.outcome === 'passed' ? 'passed' : i.outcome === 'failed' ? 'failed' : 'pending';
                             const outcomeLabel = outcomeKey === 'passed' ? 'Passed' : outcomeKey === 'failed' ? 'Failed' : 'Pending';
                             return `
                             <div class="interview-row">
-                                <span class="interview-round-badge">R${i.round}</span>
+                                <span class="interview-round-badge">Round ${i.round}</span>
                                 <span class="interview-type-pill">${escapeHtml(i.type)}</span>
-                                <span class="app-meta-item">${i.dateTime ? new Date(i.dateTime).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+                                <span>${i.dateTime ? new Date(i.dateTime).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+                                ${i.interviewerName ? `<span>with ${escapeHtml(i.interviewerName)}</span>` : ''}
                                 <span class="interview-outcome is-${outcomeKey}">${outcomeLabel}</span>
                                 <button type="button" class="interview-del-btn" onclick="event.stopPropagation(); removeInterview('${i.id}')" title="Delete interview" aria-label="Delete interview">${ICONS.trash}</button>
                             </div>
@@ -2679,36 +2603,27 @@
                 ` : '';
 
                 const tagsHtml = Array.isArray(app.tags) && app.tags.length > 0 ? `
-                    <div class="app-tags">
+                    <span class="app-tags">
                         ${app.tags.map(tag => {
-                            const meta = TAG_META[tag] || { label: escapeHtml(tag), color: 'var(--color-primary)' };
+                            const meta = TAG_META[tag] || { label: escapeHtml(tag), color: 'var(--color-accent)' };
                             return `<span class="tag-chip"><span class="tag-chip-dot" style="background:${meta.color};"></span>${escapeHtml(meta.label)}</span>`;
                         }).join('')}
-                    </div>
+                    </span>
                 ` : '';
 
                 return `
-                <div class="app-card status-${app.status} ${app.status === 'interview' ? 'interview-highlight' : ''}" data-id="${app.id}">
+                <div class="app-card status-${app.status}" data-id="${app.id}">
                     <div class="app-card-main">
-                        <div class="app-card-head">
-                            <div class="app-company">${escapeHtml(app.company)}</div>
-                            <select class="quick-status-select status-${app.status}" onchange="quickStatusChange('${app.id}', this.value)" onclick="event.stopPropagation()" aria-label="Change status" title="Quick status change">
-                                <option value="wishlist" ${app.status === 'wishlist' ? 'selected' : ''}>Wishlist</option>
-                                <option value="applied" ${app.status === 'applied' ? 'selected' : ''}>Applied</option>
-                                <option value="interview" ${app.status === 'interview' ? 'selected' : ''}>Interview</option>
-                                <option value="offer" ${app.status === 'offer' ? 'selected' : ''}>Offer</option>
-                                <option value="accepted" ${app.status === 'accepted' ? 'selected' : ''}>Accepted</option>
-                                <option value="rejected" ${app.status === 'rejected' ? 'selected' : ''}>Rejected</option>
-                            </select>
-                        </div>
-                        <div class="app-position">
-                            <span>${escapeHtml(app.position)}</span>
+                        <div class="app-card-title-row">
+                            <span class="app-company">${escapeHtml(app.company)}</span>
+                            <span class="app-title-sep">/</span>
+                            <span class="app-position">${escapeHtml(app.position)}</span>
                             ${app.location ? `<span class="app-location">${ICONS.mapPin} ${escapeHtml(app.location)}</span>` : ''}
                         </div>
-                        ${tagsHtml}
                         <div class="app-meta">
                             ${app.appliedDate ? `<span class="app-meta-item">${ICONS.clock} Applied ${formatDate(app.appliedDate)}</span>` : ''}
                             ${app.deadline ? `<span class="app-meta-item is-deadline">${ICONS.calendar} Due ${formatDate(app.deadline)}</span>` : ''}
+                            ${tagsHtml}
                             ${app.resumeUrl ? `<a class="meta-link" href="${escapeHtml(app.resumeUrl)}" target="_blank" rel="noopener" title="View Resume">${ICONS.fileText} Resume</a>` : ''}
                             ${app.url ? `<a class="meta-link" href="${escapeHtml(app.url)}" target="_blank" rel="noopener">Posting ${ICONS.external}</a>` : ''}
                         </div>
@@ -2716,9 +2631,17 @@
                         ${interviewsHtml}
                     </div>
                     <div class="app-card-actions">
-                        ${app.status === 'interview' ? `<button type="button" class="btn btn-icon" onclick="openInterviewModal('${app.id}')" aria-label="Add Interview" title="Add Interview Round">${ICONS.calendar}</button>` : ''}
-                        <button type="button" class="btn btn-icon" onclick="editApp('${app.id}')" aria-label="Edit application" title="Edit">${ICONS.edit}</button>
-                        <button type="button" class="btn btn-icon btn-icon-danger" onclick="deleteApp('${app.id}')" aria-label="Delete application" title="Delete">${ICONS.trash}</button>
+                        <select class="quick-status-select status-${app.status}" onchange="quickStatusChange('${app.id}', this.value)" onclick="event.stopPropagation()" aria-label="Change status" title="Quick status change">
+                            <option value="wishlist" ${app.status === 'wishlist' ? 'selected' : ''}>Wishlist</option>
+                            <option value="applied" ${app.status === 'applied' ? 'selected' : ''}>Applied</option>
+                            <option value="interview" ${app.status === 'interview' ? 'selected' : ''}>Interview</option>
+                            <option value="offer" ${app.status === 'offer' ? 'selected' : ''}>Offer</option>
+                            <option value="accepted" ${app.status === 'accepted' ? 'selected' : ''}>Accepted</option>
+                            <option value="rejected" ${app.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+                        </select>
+                        ${app.status === 'interview' ? `<button type="button" class="btn btn-icon-ghost" onclick="openInterviewModal('${app.id}')" aria-label="Add Interview" title="Add Interview Round">${ICONS.calendar}</button>` : ''}
+                        <button type="button" class="btn btn-icon-ghost" onclick="editApp('${app.id}')" aria-label="Edit application" title="Edit">${ICONS.edit}</button>
+                        <button type="button" class="btn btn-icon-ghost btn-icon-danger" onclick="deleteApp('${app.id}')" aria-label="Delete application" title="Delete">${ICONS.trash}</button>
                     </div>
                 </div>
             `}).join('');
@@ -2818,21 +2741,20 @@
 
             const maxCount = Math.max(...buckets.map(b => b.count), 1);
             chartEl.innerHTML = `<div class="cf-chart-bars">${buckets.map(b => {
-                const pct = b.count > 0 ? Math.max(10, Math.round((b.count / maxCount) * 100)) : 0;
+                const pct = b.count > 0 ? Math.max(12, Math.round((b.count / maxCount) * 100)) : 0;
                 return `
                     <div class="cf-chart-col" title="${b.label}: ${b.count} applications">
                         <div class="cf-chart-track">
-                            ${b.count > 0 ? `<span class="cf-chart-count">${b.count}</span>` : ''}
                             <div class="cf-chart-bar ${b.count === 0 ? 'is-zero' : ''}" style="height: ${pct}%;"></div>
                         </div>
-                        <span class="cf-chart-label">${b.label}</span>
+                        <span class="cf-chart-label-row">${b.label}${b.count > 0 ? ` <span class="cf-chart-count">${b.count}</span>` : ''}</span>
                     </div>
                 `;
             }).join('')}</div>`;
 
             const total = buckets.reduce((sum, b) => sum + b.count, 0);
             const unit = currentChartPeriod === 'daily' ? 'day' : currentChartPeriod === 'weekly' ? 'week' : 'month';
-            legendEl.innerHTML = `<span>Total: <strong>${total}</strong> in window</span><span>Avg: <strong>${(total / buckets.length).toFixed(1)}</strong> / ${unit}</span>`;
+            legendEl.innerHTML = `<span><strong>${total}</strong> added</span><span>Avg <strong>${(total / buckets.length).toFixed(1)}</strong>/${unit}</span>`;
         }
 
         function openModal(isEdit = false) { modalTitle.textContent = isEdit ? 'Edit Application' : 'Add Application'; document.getElementById('saveBtn').textContent = isEdit ? 'Save Changes' : 'Save Application'; modalBackdrop.classList.add('active'); document.getElementById('company').focus(); }
