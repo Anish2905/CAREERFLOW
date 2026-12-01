@@ -1,5 +1,5 @@
-// Service Worker for JobTracker PWA
-const CACHE_NAME = 'jobtracker-v1';
+// Service Worker for CareerFlow PWA
+const CACHE_NAME = 'jobtracker-v2';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -33,7 +33,7 @@ self.addEventListener('activate', (event) => {
     self.clients.claim();
 });
 
-// Fetch event - serve from cache, fallback to network
+// Fetch event - network-first for app shell navigations so UI updates ship cleanly, cache fallback when offline
 self.addEventListener('fetch', (event) => {
     const { request } = event;
 
@@ -45,34 +45,42 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    const url = new URL(request.url);
+    const isAppShell = request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html';
+
+    if (isAppShell) {
+        event.respondWith(
+            fetch(request)
+                .then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+                        const responseToCache = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(request, responseToCache));
+                    }
+                    return networkResponse;
+                })
+                .catch(() => caches.match('/index.html'))
+        );
+        return;
+    }
+
     event.respondWith(
         caches.match(request).then((cachedResponse) => {
             if (cachedResponse) {
-                // Return cached version
                 return cachedResponse;
             }
 
-            // Fetch from network and cache
             return fetch(request).then((networkResponse) => {
-                // Don't cache if not a valid response
                 if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
                     return networkResponse;
                 }
 
-                // Clone and cache
                 const responseToCache = networkResponse.clone();
                 caches.open(CACHE_NAME).then((cache) => {
                     cache.put(request, responseToCache);
                 });
 
                 return networkResponse;
-            }).catch(() => {
-                // Offline fallback for navigation requests
-                if (request.mode === 'navigate') {
-                    return caches.match('/index.html');
-                }
-                return new Response('Offline', { status: 503 });
-            });
+            }).catch(() => new Response('Offline', { status: 503 }));
         })
     );
 });

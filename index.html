@@ -1,63 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Tracker</title>
-    <meta name="description" content="Track your job applications, interviews, and offers in one place.">
+    <title>CareerFlow — Application Pipeline</title>
+    <meta name="description" content="Track your job applications, interview rounds, and offers in an offline-first workspace.">
     <!-- PWA Tags -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" id="themeColorMeta" content="#05070a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="JobTracker">
+    <meta name="apple-mobile-web-app-title" content="CareerFlow">
     <link rel="apple-touch-icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' width='100' height='100' rx='20'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-size='60'>📋</text></svg>">
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230c1018' stroke='%2317d4b8' stroke-width='4' x='4' y='4' width='92' height='92' rx='22'/><path d='M28 34h44M28 50h30M28 66h38' stroke='%2317d4b8' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='6' fill='%2317d4b8'/></svg>">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230c1018' stroke='%2317d4b8' stroke-width='4' x='4' y='4' width='92' height='92' rx='22'/><path d='M28 34h44M28 50h30M28 66h38' stroke='%2317d4b8' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='6' fill='%2317d4b8'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ===== Design Tokens (following rules) ===== */
+        /* ===== Architectural Obsidian / Warm Alabaster Tokens ===== */
         :root {
-            /* HSL Color Palette - Primary (Vibrant Blue #2563eb) */
-            --hue-primary: 217;
-            --color-primary: hsl(var(--hue-primary), 91%, 60%);
-            --color-primary-hover: hsl(var(--hue-primary), 91%, 50%);
-            --color-primary-light: hsl(var(--hue-primary), 85%, 95%);
+            color-scheme: light;
+            --color-primary: #0f766e;
+            --color-primary-hover: #0d5e58;
+            --color-primary-contrast: #ffffff;
+            --color-primary-light: rgba(15, 118, 110, 0.10);
+            --color-primary-ring: rgba(15, 118, 110, 0.22);
 
-            /* Ambient Glow */
-            --glow-primary: hsla(var(--hue-primary), 100%, 60%, 0.15);
-            --glow-strong: hsla(var(--hue-primary), 100%, 50%, 0.25);
+            --color-bg: #f4f3ee;
+            --color-surface: #ffffff;
+            --color-surface-raised: #ebe9e1;
+            --color-surface-elevated: #ffffff;
+            --color-overlay: rgba(17, 19, 24, 0.56);
 
-            /* Background & Surface */
-            --color-bg: hsl(240, 20%, 98%);
-            --color-surface: hsl(0, 0%, 100%);
-            --color-surface-elevated: hsl(0, 0%, 100%);
+            --color-text: #111318;
+            --color-text-secondary: #4b5162;
+            --color-text-tertiary: #747b8e;
 
-            /* Text - using weight for hierarchy, not just size */
-            --color-text: hsl(240, 25%, 12%);
-            --color-text-secondary: hsl(240, 10%, 50%);
-            --color-text-tertiary: hsl(240, 8%, 65%);
+            --color-border: rgba(17, 19, 24, 0.11);
+            --color-border-hover: rgba(17, 19, 24, 0.24);
+            --grid-line: rgba(17, 19, 24, 0.045);
+            --halo-color: rgba(15, 118, 110, 0.07);
 
-            --color-border: hsl(240, 15%, 90%);
-            --color-border-hover: hsl(240, 15%, 80%);
+            /* Status Tokens */
+            --color-wishlist: #0284c7;
+            --color-applied: #4f46e5;
+            --color-interview: #d97706;
+            --color-offer: #059669;
+            --color-accepted: #0f766e;
+            --color-rejected: #dc2626;
 
-            /* Status Colors (HSL) - vibrant but balanced */
-            --color-wishlist: hsl(200, 80%, 55%);
-            --color-applied: hsl(270, 70%, 60%);
-            --color-interview: hsl(35, 95%, 55%);
-            --color-offer: hsl(155, 65%, 45%);
-            --color-accepted: hsl(145, 75%, 38%);
-            --color-rejected: hsl(0, 70%, 58%);
+            /* Shadows */
+            --shadow-button: 0 1px 2px rgba(17, 19, 24, 0.06);
+            --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 6px 18px rgba(17, 19, 24, 0.04);
+            --shadow-card-hover: 0 8px 26px rgba(17, 19, 24, 0.09), 0 1px 3px rgba(17, 19, 24, 0.06);
+            --shadow-modal: 0 24px 48px rgba(17, 19, 24, 0.18), 0 4px 12px rgba(17, 19, 24, 0.08);
 
-            /* Shadow Elevation System (per rules: button 1/2, card 4/8, modal 12/24) */
-            --shadow-button: 0 1px 2px hsla(240, 25%, 12%, 0.08);
-            --shadow-card: 0 4px 8px hsla(240, 25%, 12%, 0.06), 0 1px 3px hsla(240, 25%, 12%, 0.08);
-            --shadow-card-hover: 0 8px 16px hsla(240, 25%, 12%, 0.1), 0 2px 4px hsla(240, 25%, 12%, 0.08);
-            --shadow-modal: 0 12px 24px hsla(240, 25%, 12%, 0.15), 0 4px 8px hsla(240, 25%, 12%, 0.1);
-
-            /* Spacing Scale (from rules: 4,8,12,16,24,32,48,64) */
+            /* Spacing Scale */
             --space-1: 4px;
             --space-2: 8px;
             --space-3: 12px;
@@ -67,8 +68,10 @@
             --space-7: 48px;
             --space-8: 64px;
 
-            /* Typography - Inter for premium feel */
-            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            /* Typography */
+            --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-serif: 'Instrument Serif', Georgia, serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
             --font-size-xs: 12px;
             --font-size-sm: 14px;
             --font-size-base: 15px;
@@ -76,87 +79,53 @@
             --font-size-xl: 24px;
             --font-size-2xl: 32px;
 
-            /* Line height (per rules: 1.5-1.7 for <16px, 1.1-1.25 for >24px) */
             --line-height-tight: 1.2;
             --line-height-base: 1.5;
             --line-height-relaxed: 1.6;
 
-            /* Border radius */
             --radius-sm: 8px;
             --radius-md: 12px;
             --radius-lg: 16px;
-            --radius-xl: 24px;
+            --radius-xl: 20px;
 
-            /* Transitions */
-            --transition-fast: 0.15s ease;
-            --transition-base: 0.2s ease;
+            --transition-fast: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+            --transition-base: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        /* ===== Dark Mode (HSL-based, per rules) ===== */
         [data-theme="dark"] {
-            --color-primary: hsl(var(--hue-primary), 80%, 65%);
-            --color-primary-hover: hsl(var(--hue-primary), 80%, 70%);
-            --color-primary-light: hsl(var(--hue-primary), 40%, 20%);
+            color-scheme: dark;
+            --color-primary: #17d4b8;
+            --color-primary-hover: #2be5c9;
+            --color-primary-contrast: #041512;
+            --color-primary-light: rgba(23, 212, 184, 0.12);
+            --color-primary-ring: rgba(23, 212, 184, 0.25);
 
-            --color-bg: hsl(240, 15%, 10%);
-            --color-surface: hsl(240, 12%, 14%);
-            --color-surface-elevated: hsl(240, 12%, 18%);
+            --color-bg: #05070a;
+            --color-surface: #0c1018;
+            --color-surface-raised: #131926;
+            --color-surface-elevated: #171f2e;
+            --color-overlay: rgba(3, 5, 9, 0.76);
 
-            --color-text: hsl(240, 15%, 95%);
-            --color-text-secondary: hsl(240, 10%, 65%);
-            --color-text-tertiary: hsl(240, 8%, 50%);
+            --color-text: #f0f3f8;
+            --color-text-secondary: #9aa4b8;
+            --color-text-tertiary: #667187;
 
-            --color-border: hsl(240, 10%, 22%);
-            --color-border-hover: hsl(240, 10%, 32%);
+            --color-border: rgba(255, 255, 255, 0.09);
+            --color-border-hover: rgba(255, 255, 255, 0.20);
+            --grid-line: rgba(255, 255, 255, 0.032);
+            --halo-color: rgba(23, 212, 184, 0.08);
 
-            /* Adjusted shadows for dark mode */
-            --shadow-button: 0 1px 2px hsla(0, 0%, 0%, 0.3);
-            --shadow-card: 0 4px 8px hsla(0, 0%, 0%, 0.4), 0 1px 3px hsla(0, 0%, 0%, 0.3);
-            --shadow-card-hover: 0 8px 16px hsla(0, 0%, 0%, 0.5), 0 2px 4px hsla(0, 0%, 0%, 0.3);
-            --shadow-modal: 0 12px 24px hsla(0, 0%, 0%, 0.6), 0 4px 8px hsla(0, 0%, 0%, 0.4);
-        }
+            --color-wishlist: #38bdf8;
+            --color-applied: #818cf8;
+            --color-interview: #f59e0b;
+            --color-offer: #10b981;
+            --color-accepted: #17d4b8;
+            --color-rejected: #fb7185;
 
-        /* Dark mode status badges - ONLY for badge element, not cards */
-        [data-theme="dark"] .app-status.status-wishlist {
-            background: hsl(200, 60%, 20%);
-            color: hsl(200, 80%, 70%);
-        }
-
-        [data-theme="dark"] .app-status.status-applied {
-            background: hsl(270, 50%, 22%);
-            color: hsl(270, 70%, 75%);
-        }
-
-        [data-theme="dark"] .app-status.status-interview {
-            background: hsl(35, 70%, 18%);
-            color: hsl(35, 95%, 70%);
-        }
-
-        [data-theme="dark"] .app-status.status-offer {
-            background: hsl(155, 50%, 18%);
-            color: hsl(155, 65%, 60%);
-        }
-
-        [data-theme="dark"] .app-status.status-accepted {
-            background: hsl(145, 55%, 16%);
-            color: hsl(145, 75%, 55%);
-        }
-
-        [data-theme="dark"] .app-status.status-rejected {
-            background: hsl(0, 50%, 20%);
-            color: hsl(0, 70%, 70%);
-        }
-
-        /* Dark mode auth gradient */
-        [data-theme="dark"] .auth-container {
-            background: linear-gradient(135deg, hsl(var(--hue-primary), 30%, 12%) 0%, hsl(200, 30%, 12%) 100%);
-        }
-
-        /* Dark mode auth error */
-        [data-theme="dark"] .auth-error {
-            background: hsl(0, 50%, 15%);
-            color: hsl(0, 70%, 70%);
-            border-left-color: hsl(0, 70%, 45%);
+            --shadow-button: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.36);
+            --shadow-card-hover: 0 1px 0 rgba(23, 212, 184, 0.14) inset, 0 14px 32px rgba(0, 0, 0, 0.55);
+            --shadow-modal: 0 28px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
         }
 
         /* ===== Reset ===== */
@@ -168,6 +137,10 @@
             padding: 0;
         }
 
+        html {
+            overflow-x: clip;
+        }
+
         body {
             font-family: var(--font-family);
             font-size: var(--font-size-base);
@@ -176,399 +149,382 @@
             line-height: var(--line-height-base);
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             position: relative;
+            overflow-x: clip;
+            transition: background-color var(--transition-base), color var(--transition-base);
         }
 
-        /* ===== Premium Ambient Glow/Vignette ===== */
+        /* Subtle Architectural Coordinate Grid Behind Workspace */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
             pointer-events: none;
-            z-index: 9999;
-            background:
-                radial-gradient(ellipse at top left, var(--glow-primary) 0%, transparent 50%),
-                radial-gradient(ellipse at top right, hsla(280, 80%, 60%, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom left, hsla(200, 90%, 50%, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom right, var(--glow-primary) 0%, transparent 50%);
-            opacity: 1;
-            transition: opacity 0.5s ease;
+            z-index: 0;
+            background-image:
+                radial-gradient(ellipse 70% 45% at 50% -10%, var(--halo-color), transparent 70%),
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 48px 48px, 48px 48px;
         }
 
-        [data-theme="dark"] body::before {
-            background:
-                radial-gradient(ellipse at top left, hsla(var(--hue-primary), 80%, 50%, 0.12) 0%, transparent 45%),
-                radial-gradient(ellipse at top right, hsla(280, 70%, 50%, 0.08) 0%, transparent 45%),
-                radial-gradient(ellipse at bottom left, hsla(200, 80%, 40%, 0.08) 0%, transparent 45%),
-                radial-gradient(ellipse at bottom right, hsla(var(--hue-primary), 80%, 50%, 0.12) 0%, transparent 45%);
-        }
-
-        /* ===== Keyframe Animations ===== */
+        /* ===== Animations ===== */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(10px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
-            }
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                box-shadow: 0 8px 24px hsla(var(--hue-primary), 85%, 50%, 0.3);
-            }
-
-            50% {
-                box-shadow: 0 8px 32px hsla(var(--hue-primary), 85%, 50%, 0.5);
-            }
-        }
-
-        @keyframes shimmer {
-            0% {
-                background-position: -200% 0;
-            }
-
-            100% {
-                background-position: 200% 0;
-            }
-        }
-
-        @keyframes breathingGlow {
-
-            0%,
-            100% {
-                box-shadow:
-                    0 4px 16px hsla(var(--hue-primary), 90%, 50%, 0.3),
-                    0 0 0 0 hsla(var(--hue-primary), 90%, 60%, 0.4);
-            }
-
-            50% {
-                box-shadow:
-                    0 6px 24px hsla(var(--hue-primary), 90%, 50%, 0.45),
-                    0 0 0 4px hsla(var(--hue-primary), 90%, 60%, 0.15);
             }
         }
 
         @keyframes cardEntrance {
             from {
                 opacity: 0;
-                transform: translateY(16px);
+                transform: translateY(8px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        /* ===== Layout ===== */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: var(--space-5);
-            animation: fadeInUp 0.4s ease-out;
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
-        header {
-            display: flex;
-            justify-content: space-between;
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== Brand Mark ===== */
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
             align-items: center;
-            margin-bottom: var(--space-6);
-            padding: var(--space-5);
-            padding-bottom: var(--space-5);
-            border-radius: var(--radius-xl);
-            background: hsla(0, 0%, 100%, 0.7);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid hsla(var(--hue-primary), 60%, 80%, 0.3);
-            box-shadow:
-                0 4px 24px hsla(var(--hue-primary), 60%, 50%, 0.08),
-                inset 0 1px 0 hsla(0, 0%, 100%, 0.6);
-            position: relative;
-            overflow: hidden;
+            justify-content: center;
+            background: var(--color-primary-light);
+            border: 1px solid var(--color-primary-ring);
+            color: var(--color-primary);
+            flex-shrink: 0;
         }
 
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg,
-                    transparent,
-                    hsla(var(--hue-primary), 80%, 70%, 0.5),
-                    hsla(280, 80%, 70%, 0.3),
-                    transparent);
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            min-width: 0;
         }
 
-        [data-theme="dark"] header {
-            background: hsla(240, 15%, 12%, 0.75);
-            border-color: hsla(var(--hue-primary), 40%, 40%, 0.25);
-            box-shadow:
-                0 4px 24px hsla(0, 0%, 0%, 0.3),
-                inset 0 1px 0 hsla(0, 0%, 100%, 0.05);
+        .brand-titles {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
         }
 
-        [data-theme="dark"] header::before {
-            background: linear-gradient(90deg,
-                    transparent,
-                    hsla(var(--hue-primary), 70%, 50%, 0.4),
-                    hsla(280, 70%, 50%, 0.2),
-                    transparent);
+        .brand-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         h1 {
-            font-size: var(--font-size-xl);
+            font-size: 20px;
             font-weight: 700;
-            line-height: var(--line-height-tight);
-            letter-spacing: -0.02em;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
             color: var(--color-text);
         }
 
-        /* ===== Buttons (min 44px touch target per rules) ===== */
+        .brand-serif {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-style: italic;
+            font-size: 25px;
+            letter-spacing: -0.01em;
+            color: var(--color-primary);
+        }
+
+        .brand-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* ===== Connection / Sync Pill ===== */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--color-border);
+            background: var(--color-surface-raised);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+
+        .status-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-accepted);
+            box-shadow: 0 0 0 2px rgba(23, 212, 184, 0.18);
+        }
+
+        .status-pill.is-online .status-pill-dot {
+            background: var(--color-offer);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        .status-pill.is-pending .status-pill-dot {
+            background: var(--color-interview);
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+        }
+
+        .status-pill.is-offline .status-pill-dot {
+            background: var(--color-rejected);
+            box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.2);
+        }
+
+        .status-pill.is-offline {
+            color: var(--color-rejected);
+        }
+
+        /* ===== Buttons ===== */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: var(--space-2);
-            min-height: 44px;
-            min-width: 44px;
-            padding: var(--space-3) var(--space-5);
-            border: none;
+            min-height: 40px;
+            min-width: 40px;
+            padding: 0 var(--space-4);
+            border: 1px solid transparent;
             border-radius: var(--radius-sm);
             font-family: inherit;
-            font-size: var(--font-size-sm);
+            font-size: 13px;
             font-weight: 600;
+            letter-spacing: -0.01em;
             cursor: pointer;
             transition: all var(--transition-fast);
             box-shadow: var(--shadow-button);
+            white-space: nowrap;
         }
 
-        .btn:active {
-            transform: scale(0.97);
+        .btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(1px);
         }
 
         .btn:disabled {
-            opacity: 0.5;
+            opacity: 0.55;
             cursor: not-allowed;
         }
 
-        .btn-danger {
-            background: linear-gradient(135deg, hsl(0, 70%, 55%) 0%, hsl(0, 80%, 45%) 100%);
-            color: white;
-        }
-
-        .btn-danger:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px hsla(0, 70%, 50%, 0.4);
-        }
-
-        /* Confirm Modal */
-        .confirm-modal {
-            background: var(--color-surface);
-            border-radius: var(--radius-xl);
-            padding: var(--space-7);
-            max-width: 360px;
-            text-align: center;
-            box-shadow: var(--shadow-modal);
-            animation: fadeInUp 0.2s ease-out;
-        }
-
-        .confirm-icon {
-            font-size: 48px;
-            margin-bottom: var(--space-4);
-            filter: grayscale(0.2);
-        }
-
-        .confirm-title {
-            font-size: var(--font-size-xl);
-            font-weight: 700;
-            color: var(--color-text);
-            margin-bottom: var(--space-3);
-        }
-
-        .confirm-details {
-            font-size: var(--font-size-base);
-            font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: var(--space-2);
-            word-break: break-word;
-        }
-
-        .confirm-message {
-            font-size: var(--font-size-sm);
-            color: var(--color-text-tertiary);
-            margin-bottom: var(--space-6);
-        }
-
-        .confirm-buttons {
-            display: flex;
-            gap: var(--space-3);
-        }
-
         .btn-primary {
-            background: linear-gradient(135deg, var(--color-primary) 0%, hsl(250, 85%, 58%) 100%);
-            color: white;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid hsla(0, 0%, 100%, 0.1);
-        }
-
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, hsla(0, 0%, 100%, 0.25), transparent);
-            transition: left 0.5s;
-        }
-
-        .btn-primary:hover::before {
-            left: 100%;
+            background: var(--color-primary);
+            color: var(--color-primary-contrast);
+            border-color: var(--color-primary);
         }
 
         .btn-primary:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px hsla(var(--hue-primary), 90%, 50%, 0.45);
-        }
-
-        /* Pulsing CTA Button - for main Add action */
-        .btn-cta-pulse {
-            animation: breathingGlow 2.5s ease-in-out infinite;
-        }
-
-        .btn-cta-pulse:hover {
-            animation: none;
-            box-shadow: 0 8px 28px hsla(var(--hue-primary), 90%, 50%, 0.5);
+            background: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px var(--color-primary-light);
         }
 
         .btn-secondary {
             background: var(--color-surface);
             color: var(--color-text);
-            border: 1px solid var(--color-border);
+            border-color: var(--color-border);
         }
 
         .btn-secondary:hover:not(:disabled) {
-            background: var(--color-bg);
+            background: var(--color-surface-raised);
             border-color: var(--color-border-hover);
         }
 
+        .btn-danger {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #dc2626;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #b91c1c;
+            border-color: #b91c1c;
+        }
+
         .btn-icon {
-            padding: var(--space-2);
-            background: transparent;
-            box-shadow: none;
-            color: var(--color-text-tertiary);
+            padding: 0;
+            width: 38px;
+            min-width: 38px;
+            height: 38px;
+            min-height: 38px;
+            background: var(--color-surface);
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border);
             border-radius: var(--radius-sm);
+            box-shadow: none;
         }
 
         .btn-icon:hover:not(:disabled) {
-            background: var(--color-primary-light);
+            background: var(--color-surface-raised);
+            border-color: var(--color-border-hover);
+            color: var(--color-text);
+        }
+
+        .btn-icon.is-syncing svg {
+            animation: spin 0.9s linear infinite;
             color: var(--color-primary);
         }
 
-        /* ===== Auth Page ===== */
-        @keyframes gradientFlow {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
+        .btn-icon-danger:hover:not(:disabled) {
+            color: var(--color-rejected);
+            border-color: rgba(244, 63, 94, 0.35);
+            background: rgba(244, 63, 94, 0.08);
         }
 
+        /* ===== Auth Page ===== */
         .auth-container {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             padding: var(--space-5);
-            background: linear-gradient(-45deg,
-                    hsl(var(--hue-primary), 85%, 95%),
-                    hsl(200, 80%, 95%),
-                    hsl(280, 70%, 95%),
-                    hsl(var(--hue-primary), 85%, 95%));
-            background-size: 400% 400%;
-            animation: gradientFlow 15s ease infinite;
         }
 
-        [data-theme="dark"] .auth-container {
-            background: linear-gradient(-45deg,
-                    hsl(var(--hue-primary), 40%, 12%),
-                    hsl(200, 40%, 12%),
-                    hsl(280, 40%, 12%),
-                    hsl(var(--hue-primary), 40%, 12%));
-            background-size: 400% 400%;
-            animation: gradientFlow 15s ease infinite;
+        .auth-theme-float {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
         }
 
         .auth-card {
             width: 100%;
-            max-width: 380px;
+            max-width: 420px;
             background: var(--color-surface);
+            border: 1px solid var(--color-border);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-modal);
-            padding: var(--space-7);
+            padding: 32px;
+            position: relative;
+            animation: fadeInUp 0.25s ease-out;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+            opacity: 0.55;
+        }
+
+        .auth-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--color-border);
+            background: var(--color-surface-raised);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-secondary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: var(--space-4);
+        }
+
+        .auth-eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-primary);
         }
 
         .auth-logo {
-            text-align: center;
-            margin-bottom: var(--space-6);
+            margin-bottom: var(--space-5);
+        }
+
+        .auth-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: var(--space-2);
         }
 
         .auth-logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, var(--color-primary) 0%, hsl(280, 80%, 60%) 100%);
-            border-radius: var(--radius-lg);
-            font-size: 28px;
-            margin-bottom: var(--space-3);
-            box-shadow: 0 8px 24px hsla(var(--hue-primary), 85%, 50%, 0.3);
+            background: var(--color-primary-light);
+            border: 1px solid var(--color-primary-ring);
+            color: var(--color-primary);
+            flex-shrink: 0;
         }
 
         .auth-logo h1 {
-            font-size: var(--font-size-lg);
+            font-size: 24px;
             font-weight: 700;
+            letter-spacing: -0.03em;
         }
 
         .auth-logo p {
             font-size: var(--font-size-sm);
             color: var(--color-text-secondary);
-            margin-top: var(--space-1);
+            line-height: 1.5;
         }
 
         .auth-tabs {
-            display: flex;
-            background: var(--color-bg);
-            border-radius: var(--radius-sm);
-            padding: var(--space-1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            background: var(--color-surface-raised);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            padding: 4px;
             margin-bottom: var(--space-5);
         }
 
         .auth-tab {
-            flex: 1;
-            padding: var(--space-3);
+            padding: 9px 12px;
             background: transparent;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             font-family: inherit;
-            font-size: var(--font-size-sm);
-            font-weight: 500;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
             color: var(--color-text-secondary);
             transition: all var(--transition-fast);
@@ -578,49 +534,62 @@
             background: var(--color-surface);
             color: var(--color-text);
             box-shadow: var(--shadow-button);
+            border: 1px solid var(--color-border);
         }
 
         .auth-error {
-            background: hsl(0, 80%, 96%);
-            color: hsl(0, 70%, 45%);
+            background: rgba(244, 63, 94, 0.1);
+            color: var(--color-rejected);
             padding: var(--space-3) var(--space-4);
             border-radius: var(--radius-sm);
+            border: 1px solid rgba(244, 63, 94, 0.25);
             margin-bottom: var(--space-4);
-            font-size: var(--font-size-sm);
+            font-size: 13px;
             display: none;
-            border-left: 3px solid hsl(0, 70%, 55%);
         }
 
         .auth-error.visible {
             display: block;
         }
 
+        .auth-footnote {
+            margin-top: var(--space-4);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+        }
+
         /* ===== PIN Input ===== */
         .pin-label {
             display: block;
-            font-size: var(--font-size-sm);
-            font-weight: 500;
-            margin-bottom: var(--space-3);
-            color: var(--color-text);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            color: var(--color-text-secondary);
         }
 
         .pin-input-group {
-            display: flex;
-            justify-content: center;
-            gap: var(--space-3);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
             margin-bottom: var(--space-5);
         }
 
         .pin-input {
-            width: 52px;
-            height: 60px;
+            width: 100%;
+            height: 56px;
             text-align: center;
-            font-family: inherit;
-            font-size: var(--font-size-xl);
+            font-family: var(--font-mono);
+            font-size: 22px;
             font-weight: 600;
             color: var(--color-text);
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
             background: var(--color-bg);
             transition: all var(--transition-fast);
         }
@@ -629,54 +598,344 @@
             outline: none;
             border-color: var(--color-primary);
             background: var(--color-surface);
-            box-shadow: 0 0 0 4px hsla(var(--hue-primary), 85%, 60%, 0.15);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
-        /* ===== Stats Bar ===== */
+        /* ===== Dashboard Shell ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px 20px 64px;
+            animation: fadeInUp 0.28s ease-out;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-5);
+            padding: 14px 18px;
+            border-radius: var(--radius-lg);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Stats Pipeline Strip ===== */
         .stats-bar {
             display: flex;
-            gap: var(--space-2);
             flex-wrap: wrap;
-            margin-bottom: var(--space-5);
+            gap: 8px;
+            margin-bottom: var(--space-4);
+        }
+
+        .stats-bar:empty {
+            display: none;
         }
 
         .stat {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: var(--space-2);
-            padding: var(--space-2) var(--space-4);
+            gap: 8px;
+            padding: 7px 12px;
             background: var(--color-surface);
-            border-radius: 100px;
-            font-size: var(--font-size-sm);
-            box-shadow: var(--shadow-button);
-            transition: transform var(--transition-fast);
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: inherit;
+            color: var(--color-text);
         }
 
         .stat:hover {
-            transform: translateY(-1px);
+            border-color: var(--color-border-hover);
+            background: var(--color-surface-raised);
+        }
+
+        .stat.is-active {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
         }
 
         .stat-dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
+            flex-shrink: 0;
         }
 
         .stat-count {
+            font-family: var(--font-mono);
+            font-size: 12px;
             font-weight: 600;
             color: var(--color-text);
         }
 
         .stat-label {
+            font-size: 12px;
+            font-weight: 500;
             color: var(--color-text-secondary);
             text-transform: capitalize;
         }
 
-        /* ===== Controls ===== */
+        /* ===== Analytics Panel ===== */
+        .analytics-card {
+            margin-bottom: var(--space-4);
+            padding: 18px 20px;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-card);
+        }
+
+        .analytics-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .analytics-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analytics-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--color-primary);
+        }
+
+        .analytics-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .period-group {
+            display: inline-flex;
+            gap: 3px;
+            padding: 3px;
+            background: var(--color-surface-raised);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+        }
+
+        .chart-period-btn {
+            padding: 5px 11px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 500;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .chart-period-btn:hover {
+            color: var(--color-text);
+        }
+
+        .chart-period-btn.active {
+            background: var(--color-primary);
+            color: var(--color-primary-contrast);
+            font-weight: 600;
+        }
+
+        .cf-chart-area {
+            width: 100%;
+            min-height: 132px;
+            position: relative;
+        }
+
+        .cf-chart-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 132px;
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-text-tertiary);
+        }
+
+        .cf-chart-bars {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 1fr;
+            gap: 10px;
+            align-items: end;
+            height: 132px;
+            padding-top: 22px;
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+        }
+
+        .cf-chart-bars::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            border-top: 1px dashed var(--color-border);
+            pointer-events: none;
+        }
+
+        .cf-chart-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+            gap: 6px;
+            min-width: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cf-chart-track {
+            width: 100%;
+            max-width: 44px;
+            height: 82px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+        }
+
+        .cf-chart-count {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .cf-chart-bar {
+            width: 100%;
+            min-height: 3px;
+            border-radius: 5px 5px 2px 2px;
+            background: linear-gradient(180deg, var(--color-primary), var(--color-primary-light));
+            border: 1px solid var(--color-primary-ring);
+            transition: height 0.25s ease, filter 0.15s ease;
+        }
+
+        .cf-chart-bar.is-zero {
+            height: 3px !important;
+            background: var(--color-border);
+            border-color: transparent;
+        }
+
+        .cf-chart-col:hover .cf-chart-bar:not(.is-zero) {
+            filter: brightness(1.12);
+        }
+
+        .cf-chart-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            padding-bottom: 6px;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 12px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .chart-legend strong {
+            color: var(--color-text);
+        }
+
+        /* ===== Filter & Search Toolbar ===== */
+        .toolbar {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            margin-bottom: var(--space-4);
+        }
+
+        .search-wrap {
+            position: relative;
+            min-width: 0;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-tertiary);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .search-icon svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 42px;
+            padding: 0 14px 0 38px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            background: var(--color-surface);
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--color-text);
+            transition: all var(--transition-fast);
+        }
+
+        .search-input::placeholder {
+            color: var(--color-text-tertiary);
+        }
+
+        .search-input:hover {
+            border-color: var(--color-border-hover);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
+        }
+
         .controls {
             display: flex;
-            gap: var(--space-3);
-            margin-bottom: var(--space-5);
+            gap: 10px;
         }
 
         .select-wrap {
@@ -685,13 +944,14 @@
 
         select {
             appearance: none;
-            min-height: 44px;
-            padding: var(--space-3) var(--space-7) var(--space-3) var(--space-4);
+            min-height: 42px;
+            padding: 0 34px 0 12px;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-sm);
             background: var(--color-surface);
             font-family: inherit;
-            font-size: var(--font-size-sm);
+            font-size: 13px;
+            font-weight: 500;
             color: var(--color-text);
             cursor: pointer;
             transition: all var(--transition-fast);
@@ -702,20 +962,21 @@
         }
 
         select:focus {
-            outline: 2px solid var(--color-primary);
-            outline-offset: 2px;
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
         .select-wrap::after {
             content: '';
             position: absolute;
-            right: 16px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
             width: 0;
             height: 0;
-            border-left: 5px solid transparent;
-            border-right: 5px solid transparent;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
             border-top: 5px solid var(--color-text-tertiary);
             pointer-events: none;
         }
@@ -724,7 +985,7 @@
         .app-list {
             display: flex;
             flex-direction: column;
-            gap: var(--space-3);
+            gap: 12px;
         }
 
         .app-card {
@@ -733,327 +994,311 @@
             display: grid;
             grid-template-columns: 1fr auto;
             gap: var(--space-4);
-            padding: var(--space-5);
+            padding: 18px 20px;
             background: var(--color-surface);
             border-radius: var(--radius-md);
             box-shadow: var(--shadow-card);
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid var(--color-border);
             position: relative;
             overflow: hidden;
-            animation: cardEntrance 0.4s ease-out backwards;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+            animation: cardEntrance 0.25s ease-out backwards;
         }
 
-        /* Staggered animation delays */
-        .app-card:nth-child(1) {
-            animation-delay: 0.05s;
-        }
-
-        .app-card:nth-child(2) {
-            animation-delay: 0.1s;
-        }
-
-        .app-card:nth-child(3) {
-            animation-delay: 0.15s;
-        }
-
-        .app-card:nth-child(4) {
-            animation-delay: 0.2s;
-        }
-
-        .app-card:nth-child(5) {
-            animation-delay: 0.25s;
-        }
-
-        .app-card:nth-child(6) {
-            animation-delay: 0.3s;
-        }
-
-        .app-card:nth-child(7) {
-            animation-delay: 0.35s;
-        }
-
-        .app-card:nth-child(8) {
-            animation-delay: 0.4s;
-        }
-
-        /* Interview reminder - highlight cards with interview status */
         .app-card.interview-highlight {
-            border-left: 4px solid var(--color-interview);
-            background: linear-gradient(90deg, hsla(35, 95%, 55%, 0.05) 0%, transparent 30%);
-        }
-
-        .app-card.interview-highlight::after {
-            content: '📅';
-            position: absolute;
-            top: var(--space-3);
-            right: var(--space-3);
-            font-size: 18px;
-            opacity: 0.7;
-        }
-
-        /* Status-based left border colors - cards get ONLY a subtle left border, not full backgrounds */
-        .app-card.status-wishlist {
-            border-left: 3px solid var(--color-wishlist);
-            background: var(--color-surface);
-        }
-
-        .app-card.status-applied {
-            border-left: 3px solid var(--color-applied);
-            background: var(--color-surface);
-        }
-
-        .app-card.status-interview {
-            border-left: 3px solid var(--color-interview);
-            background: var(--color-surface);
-        }
-
-        .app-card.status-offer {
-            border-left: 3px solid var(--color-offer);
-            background: var(--color-surface);
-        }
-
-        .app-card.status-accepted {
-            border-left: 3px solid var(--color-accepted);
-            background: var(--color-surface);
-        }
-
-        .app-card.status-rejected {
-            border-left: 3px solid var(--color-rejected);
-            background: var(--color-surface);
-        }
-
-        /* Premium gradient accent bar - only shows on hover for non-status cards */
-        .app-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: var(--color-border-hover);
-            opacity: 0;
-            transition: opacity var(--transition-fast);
-        }
-
-        .app-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Don't show hover border if status border is already there */
-        .app-card[class*="status-"]::before,
-        .app-card.interview-highlight::before {
-            display: none;
+            border-color: rgba(245, 158, 11, 0.35);
         }
 
         .app-card:hover {
-            box-shadow:
-                var(--shadow-card-hover),
-                0 0 0 1px hsla(var(--hue-primary), 60%, 60%, 0.1);
-            transform: translateY(-3px);
-            border-color: hsla(var(--hue-primary), 60%, 70%, 0.3);
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-1px);
+            border-color: var(--color-border-hover);
             background:
-                radial-gradient(600px circle at var(--mouse-x) var(--mouse-y),
-                    hsla(var(--hue-primary), 80%, 65%, 0.06) 0%,
-                    transparent 40%),
+                radial-gradient(520px circle at var(--mouse-x) var(--mouse-y),
+                    var(--color-primary-light) 0%,
+                    transparent 45%),
                 var(--color-surface);
-        }
-
-        [data-theme="dark"] .app-card:hover {
-            background:
-                radial-gradient(600px circle at var(--mouse-x) var(--mouse-y),
-                    hsla(var(--hue-primary), 70%, 50%, 0.1) 0%,
-                    transparent 40%),
-                var(--color-surface);
-            border-color: hsla(var(--hue-primary), 50%, 50%, 0.25);
         }
 
         .app-card-main {
             display: flex;
             flex-direction: column;
-            gap: var(--space-2);
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .app-card-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .app-company {
-            font-size: var(--font-size-lg);
-            font-weight: 600;
-            line-height: var(--line-height-tight);
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
             color: var(--color-text);
+            word-break: break-word;
         }
 
         .app-position {
-            font-size: var(--font-size-sm);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 14px;
             color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .app-location {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--color-text-tertiary);
             font-weight: 400;
+        }
+
+        .app-location svg,
+        .meta-link svg,
+        .app-meta-item svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
         }
 
         .app-meta {
             display: flex;
             align-items: center;
-            gap: var(--space-4);
-            margin-top: var(--space-2);
-            font-size: var(--font-size-xs);
-        }
-
-        .app-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px var(--space-3);
-            border-radius: 100px;
-            font-size: var(--font-size-xs);
-            font-weight: 600;
-            text-transform: capitalize;
-            letter-spacing: 0.02em;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            margin-top: 2px;
+            font-size: 12px;
         }
 
         .app-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 11px;
             color: var(--color-text-tertiary);
         }
 
-        .app-meta a {
-            color: var(--color-primary);
-            text-decoration: none;
-            font-weight: 500;
+        .app-meta-item.is-deadline {
+            color: var(--color-interview);
         }
 
-        .app-meta a:hover {
+        .meta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .meta-link:hover {
             text-decoration: underline;
         }
 
-        .app-notes {
-            margin-top: var(--space-3);
-            padding-top: var(--space-3);
-            border-top: 1px solid var(--color-border);
-            font-size: var(--font-size-sm);
+        .app-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--color-border);
+            background: var(--color-surface-raised);
+            font-family: var(--font-mono);
+            font-size: 11px;
             color: var(--color-text-secondary);
-            line-height: var(--line-height-relaxed);
+            text-transform: capitalize;
+        }
+
+        .tag-chip-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .app-notes {
+            margin-top: 4px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+            background: var(--color-bg);
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            line-height: 1.55;
+            word-break: break-word;
+        }
+
+        .app-notes a {
+            color: var(--color-primary);
+        }
+
+        .app-interviews {
+            margin-top: 4px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .app-interviews-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-tertiary);
+        }
+
+        .interview-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            background: var(--color-surface-raised);
+            border: 1px solid var(--color-border);
+            font-size: 12px;
+        }
+
+        .interview-round-badge {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .interview-type-pill {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            border: 1px solid var(--color-border);
+            background: var(--color-surface);
+            color: var(--color-text-secondary);
+        }
+
+        .interview-outcome {
+            margin-left: auto;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .interview-outcome.is-passed { color: var(--color-offer); }
+        .interview-outcome.is-failed { color: var(--color-rejected); }
+        .interview-outcome.is-pending { color: var(--color-interview); }
+
+        .interview-del-btn {
+            background: none;
+            border: none;
+            color: var(--color-text-tertiary);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            transition: color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .interview-del-btn:hover {
+            color: var(--color-rejected);
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        .interview-del-btn svg {
+            width: 13px;
+            height: 13px;
         }
 
         .app-card-actions {
             display: flex;
-            gap: var(--space-1);
+            gap: 6px;
             align-items: flex-start;
-            opacity: 0.5;
-            transition: opacity var(--transition-fast);
         }
 
-        .app-card:hover .app-card-actions {
-            opacity: 1;
-        }
-
-        /* Status Badge Colors - ONLY for the badge element, not cards */
-        .app-status.status-wishlist {
-            background: hsl(200, 80%, 93%);
-            color: hsl(200, 80%, 35%);
-        }
-
-        .app-status.status-applied {
-            background: hsl(270, 70%, 93%);
-            color: hsl(270, 70%, 40%);
-        }
-
-        .app-status.status-interview {
-            background: hsl(35, 95%, 90%);
-            color: hsl(35, 95%, 30%);
-        }
-
-        .app-status.status-offer {
-            background: hsl(155, 65%, 90%);
-            color: hsl(155, 65%, 28%);
-        }
-
-        .app-status.status-accepted {
-            background: hsl(145, 75%, 90%);
-            color: hsl(145, 75%, 25%);
-        }
-
-        .app-status.status-rejected {
-            background: hsl(0, 70%, 93%);
-            color: hsl(0, 70%, 40%);
-        }
-
-        /* Quick Status Dropdown */
+        /* Quick Status Select Pill */
         .quick-status-select {
-            padding: 4px 8px;
-            border-radius: var(--radius-sm);
-            font-size: var(--font-size-xs);
+            min-height: 28px;
+            padding: 2px 26px 2px 10px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
-            border: none;
+            letter-spacing: 0.04em;
+            border: 1px solid var(--color-border);
             cursor: pointer;
-            transition: all var(--transition-fast);
+            appearance: auto;
         }
 
         .quick-status-select.status-wishlist {
-            background: hsl(200, 80%, 93%);
-            color: hsl(200, 80%, 35%);
+            background: rgba(2, 132, 199, 0.12);
+            color: var(--color-wishlist);
+            border-color: rgba(56, 189, 248, 0.3);
         }
 
         .quick-status-select.status-applied {
-            background: hsl(270, 70%, 93%);
-            color: hsl(270, 70%, 40%);
+            background: rgba(79, 70, 229, 0.12);
+            color: var(--color-applied);
+            border-color: rgba(129, 140, 248, 0.3);
         }
 
         .quick-status-select.status-interview {
-            background: hsl(35, 95%, 90%);
-            color: hsl(35, 95%, 30%);
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--color-interview);
+            border-color: rgba(245, 158, 11, 0.32);
         }
 
         .quick-status-select.status-offer {
-            background: hsl(155, 65%, 90%);
-            color: hsl(155, 65%, 28%);
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--color-offer);
+            border-color: rgba(16, 185, 129, 0.32);
         }
 
         .quick-status-select.status-accepted {
-            background: hsl(145, 75%, 90%);
-            color: hsl(145, 75%, 25%);
+            background: var(--color-primary-light);
+            color: var(--color-accepted);
+            border-color: var(--color-primary-ring);
         }
 
         .quick-status-select.status-rejected {
-            background: hsl(0, 70%, 93%);
-            color: hsl(0, 70%, 40%);
+            background: rgba(244, 63, 94, 0.12);
+            color: var(--color-rejected);
+            border-color: rgba(244, 63, 94, 0.3);
         }
 
-        .quick-status-select:hover {
-            transform: scale(1.02);
-            box-shadow: 0 2px 8px hsla(0, 0%, 0%, 0.1);
-        }
+        .dot-wishlist { background: var(--color-wishlist); }
+        .dot-applied { background: var(--color-applied); }
+        .dot-interview { background: var(--color-interview); }
+        .dot-offer { background: var(--color-offer); }
+        .dot-accepted { background: var(--color-accepted); }
+        .dot-rejected { background: var(--color-rejected); }
 
-        .quick-status-select:focus {
-            outline: 2px solid var(--color-primary);
-            outline-offset: 1px;
-        }
-
-        .dot-wishlist {
-            background: var(--color-wishlist);
-        }
-
-        .dot-applied {
-            background: var(--color-applied);
-        }
-
-        .dot-interview {
-            background: var(--color-interview);
-        }
-
-        .dot-offer {
-            background: var(--color-offer);
-        }
-
-        .dot-accepted {
-            background: var(--color-accepted);
-        }
-
-        .dot-rejected {
-            background: var(--color-rejected);
-        }
-
-        /* ===== Empty State (per rule: intentional with clear CTA) ===== */
+        /* ===== Empty State ===== */
         .empty-state {
             text-align: center;
-            padding: var(--space-8) var(--space-5);
+            padding: var(--space-7) var(--space-5);
             background: var(--color-surface);
+            border: 1px solid var(--color-border);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-card);
         }
@@ -1062,118 +1307,199 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--color-primary-light) 0%, hsl(200, 80%, 95%) 100%);
-            border-radius: var(--radius-lg);
-            font-size: 36px;
-            margin-bottom: var(--space-5);
+            width: 56px;
+            height: 56px;
+            background: var(--color-primary-light);
+            border: 1px solid var(--color-primary-ring);
+            color: var(--color-primary);
+            border-radius: 14px;
+            margin-bottom: var(--space-4);
+        }
+
+        .empty-state-icon svg {
+            width: 24px;
+            height: 24px;
         }
 
         .empty-state h2 {
-            font-size: var(--font-size-lg);
+            font-size: 18px;
             font-weight: 600;
-            margin-bottom: var(--space-2);
+            margin-bottom: 6px;
             color: var(--color-text);
         }
 
         .empty-state p {
+            font-size: 14px;
             color: var(--color-text-secondary);
             margin-bottom: var(--space-5);
         }
 
         .loading {
             text-align: center;
-            padding: var(--space-7);
-            color: var(--color-text-secondary);
+            padding: var(--space-6);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-text-tertiary);
         }
 
-        /* ===== Modal ===== */
+        /* ===== Modals ===== */
         .modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: hsla(240, 25%, 12%, 0.6);
-            backdrop-filter: blur(4px);
+            background: var(--color-overlay);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             z-index: 100;
             align-items: center;
             justify-content: center;
-            padding: var(--space-5);
+            padding: var(--space-4);
         }
 
         .modal-backdrop.active {
             display: flex;
         }
 
-        .modal {
+        .modal,
+        .modal-content {
             width: 100%;
-            max-width: 480px;
+            max-width: 500px;
             max-height: 90vh;
             overflow-y: auto;
             background: var(--color-surface);
+            border: 1px solid var(--color-border);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-modal);
+            animation: fadeInUp 0.18s ease-out;
         }
 
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: var(--space-5) var(--space-6);
+            padding: 16px 20px;
             border-bottom: 1px solid var(--color-border);
         }
 
         .modal-header h2 {
-            font-size: var(--font-size-lg);
+            font-size: 17px;
             font-weight: 600;
+            letter-spacing: -0.015em;
         }
 
         .modal-body {
-            padding: var(--space-6);
+            padding: 20px;
         }
 
         .modal-footer {
             display: flex;
             justify-content: flex-end;
-            gap: var(--space-3);
-            padding: var(--space-5) var(--space-6);
+            gap: 10px;
+            padding: 14px 20px;
             border-top: 1px solid var(--color-border);
-            background: var(--color-bg);
+            background: var(--color-surface-raised);
             border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+        }
+
+        /* Confirm Modal */
+        .confirm-modal {
+            width: 100%;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: var(--shadow-modal);
+            animation: fadeInUp 0.18s ease-out;
+        }
+
+        .confirm-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            margin: 0 auto 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+            color: var(--color-rejected);
+        }
+
+        .confirm-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .confirm-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 8px;
+        }
+
+        .confirm-details {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
+
+        .confirm-message {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 10px;
         }
 
         /* ===== Form ===== */
         .form-group {
-            margin-bottom: var(--space-5);
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: var(--space-2);
-            font-size: var(--font-size-sm);
-            font-weight: 500;
-            color: var(--color-text);
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            min-height: 44px;
-            padding: var(--space-3) var(--space-4);
+            min-height: 42px;
+            padding: 9px 12px;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-sm);
             font-family: inherit;
-            font-size: var(--font-size-sm);
+            font-size: 14px;
             color: var(--color-text);
-            background: var(--color-surface);
+            background: var(--color-bg);
             transition: all var(--transition-fast);
         }
 
         .form-group textarea {
-            min-height: 100px;
+            min-height: 96px;
             resize: vertical;
             line-height: var(--line-height-relaxed);
+        }
+
+        .form-group select {
+            appearance: auto;
+            cursor: pointer;
+        }
+
+        option {
+            background: var(--color-surface);
+            color: var(--color-text);
         }
 
         .form-group input:hover,
@@ -1186,8 +1512,9 @@
         .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
+            background: var(--color-surface);
             border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px hsla(var(--hue-primary), 85%, 60%, 0.15);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
         }
 
         .form-group input::placeholder,
@@ -1198,27 +1525,112 @@
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: var(--space-4);
+            gap: 12px;
         }
 
-        /* ===== Toast (immediate feedback per rules) ===== */
+        .tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .tag-checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--color-surface-raised);
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: 0 !important;
+            transition: all var(--transition-fast);
+        }
+
+        .tag-checkbox input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            min-height: 14px;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--color-primary);
+        }
+
+        .tag-checkbox:has(input:checked) {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+            color: var(--color-text);
+        }
+
+        .notes-preview-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 9px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            background: var(--color-surface-raised);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .notes-preview-btn:hover {
+            border-color: var(--color-border-hover);
+            color: var(--color-text);
+        }
+
+        .notes-preview-btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .notes-preview-box {
+            display: none;
+            min-height: 96px;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            background: var(--color-surface-raised);
+            font-size: 13px;
+            line-height: var(--line-height-relaxed);
+        }
+
+        .form-hint {
+            display: block;
+            margin-top: 5px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+        }
+
+        /* ===== Toast ===== */
         .toast {
             position: fixed;
-            bottom: var(--space-6);
+            bottom: 24px;
             left: 50%;
-            transform: translateX(-50%) translateY(calc(100% + 32px));
+            transform: translateX(-50%) translateY(calc(100% + 40px));
             display: flex;
             align-items: center;
-            gap: var(--space-3);
-            padding: var(--space-4) var(--space-5);
-            background: hsl(240, 15%, 20%);
-            color: white;
+            gap: 12px;
+            padding: 11px 16px;
+            background: var(--color-surface-elevated);
+            color: var(--color-text);
+            border: 1px solid var(--color-border-hover);
             border-radius: var(--radius-md);
-            font-size: var(--font-size-sm);
+            font-size: 13px;
             font-weight: 500;
             box-shadow: var(--shadow-modal);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
             z-index: 200;
+            max-width: calc(100vw - 32px);
         }
 
         .toast.visible {
@@ -1226,76 +1638,38 @@
         }
 
         .toast.error {
-            background: hsl(0, 70%, 50%);
+            background: #991b1b;
+            color: #ffffff;
+            border-color: rgba(254, 202, 202, 0.3);
         }
 
         .toast-undo {
-            padding: var(--space-2) var(--space-3);
-            background: hsla(0, 0%, 100%, 0.2);
-            border: none;
-            color: white;
+            padding: 5px 10px;
+            background: var(--color-primary-light);
+            border: 1px solid var(--color-primary-ring);
+            color: var(--color-primary);
             border-radius: 6px;
             cursor: pointer;
-            font-family: inherit;
-            font-size: var(--font-size-xs);
+            font-family: var(--font-mono);
+            font-size: 11px;
             font-weight: 600;
-            min-height: 32px;
-            transition: background var(--transition-fast);
         }
 
-        .toast-undo:hover {
-            background: hsla(0, 0%, 100%, 0.3);
-        }
-
-        /* Skeleton Loading */
-        @keyframes skeletonShimmer {
-            0% {
-                background-position: -200px 0;
-            }
-
-            100% {
-                background-position: calc(200px + 100%) 0;
-            }
-        }
-
-        .skeleton {
-            background: linear-gradient(90deg,
-                    var(--color-border) 0%,
-                    var(--color-surface-elevated) 50%,
-                    var(--color-border) 100%);
-            background-size: 200px 100%;
-            animation: skeletonShimmer 1.5s ease-in-out infinite;
-            border-radius: var(--radius-sm);
-        }
-
-        .skeleton-card {
-            height: 100px;
-            border-radius: var(--radius-md);
-            margin-bottom: var(--space-3);
-        }
-
-        .skeleton-text {
-            height: 16px;
-            margin-bottom: var(--space-2);
-        }
-
-        .skeleton-text.short {
-            width: 60%;
-        }
-
-        /* Pull to Refresh Indicator */
+        /* ===== Pull Indicator ===== */
         .pull-indicator {
             position: fixed;
             top: -50px;
             left: 50%;
             transform: translateX(-50%);
             background: var(--color-surface);
-            padding: var(--space-3) var(--space-5);
-            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            border: 1px solid var(--color-border);
+            padding: 8px 16px;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
             box-shadow: var(--shadow-card);
-            font-size: var(--font-size-sm);
+            font-family: var(--font-mono);
+            font-size: 12px;
             color: var(--color-text-secondary);
-            transition: top 0.3s ease;
+            transition: top 0.25s ease;
             z-index: 100;
         }
 
@@ -1303,51 +1677,47 @@
             top: 0;
         }
 
-        .hidden {
-            display: none !important;
+        /* ===== Responsive ===== */
+        @media (max-width: 720px) {
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .controls .select-wrap select {
+                width: 100%;
+            }
         }
 
         @media (max-width: 600px) {
             .container {
-                padding: var(--space-4);
+                padding: 14px 14px 48px;
             }
 
-            /* Stack header on mobile */
             header {
                 flex-direction: column;
-                gap: var(--space-4);
                 align-items: stretch;
-                text-align: center;
+                padding: 14px;
+                gap: 12px;
             }
 
-            header>div:first-child {
-                justify-content: center;
+            .header-actions {
+                justify-content: flex-start;
             }
 
-            header>div:last-child {
-                justify-content: center;
-                flex-wrap: wrap;
+            .header-actions #logoutBtn {
+                margin-left: auto;
             }
 
-            h1 {
-                font-size: var(--font-size-lg);
-            }
-
-            /* Stats bar wrapping */
-            .stats-bar {
-                flex-wrap: wrap;
-                gap: var(--space-2);
-                justify-content: center;
-            }
-
-            /* Controls stacking */
-            .controls {
-                flex-direction: column;
-                gap: var(--space-3);
-            }
-
-            .select-wrap {
-                min-width: 100%;
+            .header-actions .btn-primary {
+                order: 2;
+                flex: 1 0 100%;
+                width: 100%;
+                min-height: 44px;
             }
 
             .form-row {
@@ -1356,41 +1726,22 @@
 
             .app-card {
                 grid-template-columns: 1fr;
-                padding: var(--space-4);
+                padding: 16px;
             }
 
             .app-card-actions {
                 justify-content: flex-end;
-                opacity: 1;
-                /* Always visible on mobile per rules */
+                padding-top: 8px;
+                border-top: 1px solid var(--color-border);
             }
 
             .auth-card {
-                padding: var(--space-5);
-                margin: var(--space-4);
-                max-width: calc(100vw - var(--space-8));
+                padding: 24px 20px;
             }
 
-            .modal-body,
-            .modal-header,
-            .modal-footer {
-                padding-left: var(--space-4);
-                padding-right: var(--space-4);
-            }
-
-            .modal-content {
-                margin: var(--space-4);
-                max-height: calc(100vh - var(--space-8));
-            }
-
-            /* Ensure buttons stay touchable */
-            .btn {
-                min-height: 48px;
-                /* Slightly larger on mobile for easier touch */
-            }
-
-            .btn-icon {
-                font-size: 20px;
+            .auth-theme-float {
+                top: 14px;
+                right: 14px;
             }
         }
     </style>
@@ -1399,17 +1750,24 @@
 <body>
     <!-- Auth View -->
     <div class="auth-container" id="authView">
-        <div class="auth-card" style="position: relative;">
-            <button class="btn btn-icon" id="authThemeToggle" aria-label="Toggle theme" title="Toggle dark mode"
-                style="position: absolute; top: var(--space-4); right: var(--space-4);">🌙</button>
+        <button class="btn btn-icon auth-theme-float" id="authThemeToggle" aria-label="Toggle theme" title="Toggle theme"></button>
+        <div class="auth-card">
+            <div class="auth-eyebrow"><span class="auth-eyebrow-dot"></span>Offline-First · PIN Protected</div>
             <div class="auth-logo">
-                <div class="auth-logo-icon">📋</div>
-                <h1>Job Tracker</h1>
-                <p>Track your applications</p>
+                <div class="auth-logo-row">
+                    <div class="auth-logo-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 7h16M4 12h10M4 17h13" />
+                            <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
+                        </svg>
+                    </div>
+                    <h1>CareerFlow</h1>
+                </div>
+                <p>Manage your job pipeline, interview stages, and cloud-synced application notes.</p>
             </div>
             <div class="auth-tabs">
-                <button class="auth-tab active" id="loginTab">Sign In</button>
-                <button class="auth-tab" id="registerTab">Create Account</button>
+                <button type="button" class="auth-tab active" id="loginTab">Sign In</button>
+                <button type="button" class="auth-tab" id="registerTab">Create Account</button>
             </div>
             <div class="auth-error" id="authError"></div>
             <form id="authForm">
@@ -1422,119 +1780,166 @@
                     <span class="pin-label">4-Digit PIN</span>
                     <div class="pin-input-group">
                         <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]"
-                            data-pin="0">
+                            data-pin="0" aria-label="PIN digit 1">
                         <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]"
-                            data-pin="1">
+                            data-pin="1" aria-label="PIN digit 2">
                         <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]"
-                            data-pin="2">
+                            data-pin="2" aria-label="PIN digit 3">
                         <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]"
-                            data-pin="3">
+                            data-pin="3" aria-label="PIN digit 4">
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;" id="authSubmit">Sign In</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; min-height: 44px;" id="authSubmit">Sign In</button>
             </form>
+            <div class="auth-footnote">
+                <span>IndexedDB + Cloud Sync</span>
+                <span>CareerFlow v2</span>
+            </div>
         </div>
     </div>
 
     <!-- Pull to Refresh -->
-    <div class="pull-indicator" id="pullIndicator">↻ Pull to refresh</div>
+    <div class="pull-indicator" id="pullIndicator">Pull to refresh</div>
 
     <!-- App View -->
     <div class="container hidden" id="appView">
         <header>
-            <div style="display: flex; align-items: center; gap: var(--space-3);">
-                <h1>My Applications</h1>
-                <span id="statusIndicator" style="font-size: var(--font-size-xs); font-weight: 500;">🟢 Online</span>
+            <div class="brand-lockup">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 7h16M4 12h10M4 17h13" />
+                        <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
+                    </svg>
+                </div>
+                <div class="brand-titles">
+                    <div class="brand-heading">
+                        <h1>Career<span class="brand-serif">Flow</span></h1>
+                        <span id="statusIndicator" class="status-pill is-online"><span class="status-pill-dot"></span><span class="status-pill-text">Online</span></span>
+                    </div>
+                    <span class="brand-sub">Application &amp; Interview Pipeline</span>
+                </div>
             </div>
-            <div style="display: flex; align-items: center; gap: var(--space-3);">
-                <button class="btn btn-icon" id="themeToggle" aria-label="Toggle theme"
-                    title="Toggle dark mode">🌙</button>
-                <button class="btn btn-icon" id="exportBtn" aria-label="Export to CSV" title="Export to CSV">📥</button>
-                <button class="btn btn-icon" id="syncBtn" aria-label="Sync Now" title="Sync Now">🔄</button>
-                <button class="btn btn-primary btn-cta-pulse" id="addBtn">+ Add</button>
-                <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+            <div class="header-actions">
+                <button class="btn btn-icon" id="themeToggle" aria-label="Toggle theme" title="Toggle theme"></button>
+                <button class="btn btn-icon" id="exportBtn" aria-label="Export to CSV" title="Export to CSV">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                </button>
+                <button class="btn btn-icon" id="syncBtn" aria-label="Sync Now" title="Sync Now">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10" />
+                        <polyline points="1 20 1 14 7 14" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                </button>
+                <button class="btn btn-primary" id="addBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    <span>Add Application</span>
+                </button>
+                <button class="btn btn-secondary" id="logoutBtn">Sign Out</button>
             </div>
         </header>
+
         <div class="stats-bar" id="statsBar"></div>
 
         <!-- Activity Analytics Section -->
-        <div id="analyticsSection"
-            style="margin-bottom: var(--space-4); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-            <div
-                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
-                <h3 style="font-size: var(--font-size-base); font-weight: 600; margin: 0;">📊 Application Activity</h3>
-                <div style="display: flex; gap: var(--space-1);">
-                    <button type="button" class="chart-period-btn" data-period="daily" onclick="setChartPeriod('daily')"
-                        style="padding: 4px 10px; font-size: var(--font-size-xs); border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-surface-raised); cursor: pointer; transition: all var(--transition-fast);">Daily</button>
-                    <button type="button" class="chart-period-btn active" data-period="weekly"
-                        onclick="setChartPeriod('weekly')"
-                        style="padding: 4px 10px; font-size: var(--font-size-xs); border-radius: var(--radius-sm); border: 1px solid var(--color-primary); background: var(--color-primary); color: white; cursor: pointer; transition: all var(--transition-fast);">Weekly</button>
-                    <button type="button" class="chart-period-btn" data-period="monthly"
-                        onclick="setChartPeriod('monthly')"
-                        style="padding: 4px 10px; font-size: var(--font-size-xs); border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-surface-raised); cursor: pointer; transition: all var(--transition-fast);">Monthly</button>
+        <section id="analyticsSection" class="analytics-card" aria-label="Application activity">
+            <div class="analytics-head">
+                <div class="analytics-title-group">
+                    <span class="analytics-kicker">Velocity //</span>
+                    <h3>Application Activity</h3>
+                </div>
+                <div class="period-group" role="tablist" aria-label="Chart timeframe">
+                    <button type="button" class="chart-period-btn" data-period="daily" onclick="setChartPeriod('daily')">Daily</button>
+                    <button type="button" class="chart-period-btn active" data-period="weekly" onclick="setChartPeriod('weekly')">Weekly</button>
+                    <button type="button" class="chart-period-btn" data-period="monthly" onclick="setChartPeriod('monthly')">Monthly</button>
                 </div>
             </div>
-            <div id="activityChart" style="width: 100%; height: 150px; position: relative;"></div>
-            <div id="chartLegend"
-                style="display: flex; gap: var(--space-4); margin-top: var(--space-2); font-size: var(--font-size-xs); color: var(--color-text-secondary);">
+            <div id="activityChart" class="cf-chart-area"></div>
+            <div id="chartLegend" class="chart-legend"></div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <div class="toolbar">
+            <div class="search-wrap">
+                <span class="search-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </span>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search company, role, location, or notes...">
+            </div>
+            <div class="controls">
+                <div class="select-wrap">
+                    <select id="filterStatus" aria-label="Filter by status">
+                        <option value="all">All Statuses</option>
+                        <option value="wishlist">Wishlist</option>
+                        <option value="applied">Applied</option>
+                        <option value="interview">Interview</option>
+                        <option value="offer">Offer</option>
+                        <option value="accepted">Accepted</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="select-wrap">
+                    <select id="sortBy" aria-label="Sort applications">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="company">By Company</option>
+                    </select>
+                </div>
             </div>
         </div>
-        <div class="search-bar" style="margin-bottom: var(--space-4);">
-            <div style="position: relative;">
-                <input type="text" id="searchInput" placeholder="🔍 Search by company, position, location, or notes..."
-                    style="width: 100%; padding: var(--space-3) var(--space-4); padding-left: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); font-family: inherit; font-size: var(--font-size-sm); color: var(--color-text); transition: all var(--transition-fast);">
-            </div>
-        </div>
-        <div class="controls">
-            <div class="select-wrap">
-                <select id="filterStatus">
-                    <option value="all">All Statuses</option>
-                    <option value="wishlist">Wishlist</option>
-                    <option value="applied">Applied</option>
-                    <option value="interview">Interview</option>
-                    <option value="offer">Offer</option>
-                    <option value="accepted">Accepted</option>
-                    <option value="rejected">Rejected</option>
-                </select>
-            </div>
-            <div class="select-wrap">
-                <select id="sortBy">
-                    <option value="newest">Newest First</option>
-                    <option value="oldest">Oldest First</option>
-                    <option value="company">By Company</option>
-                </select>
-            </div>
-        </div>
-        <div class="loading" id="loading">Loading applications...</div>
+
+        <div class="loading" id="loading">Loading pipeline...</div>
         <div class="app-list" id="appList"></div>
         <div class="empty-state hidden" id="emptyState">
-            <div class="empty-state-icon">📋</div>
+            <div class="empty-state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M8 9h8M8 13h5" />
+                </svg>
+            </div>
             <h2>No applications yet</h2>
-            <p>Start tracking your job search journey</p>
+            <p>Start logging roles to visualize interview rounds and weekly velocity.</p>
             <button class="btn btn-primary" id="addBtnEmpty">Add Your First Application</button>
         </div>
     </div>
 
     <!-- Modal -->
     <div class="modal-backdrop" id="modalBackdrop">
-        <div class="modal" role="dialog" aria-labelledby="modalTitle">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
                 <h2 id="modalTitle">Add Application</h2>
-                <button class="btn btn-icon" id="closeModal" aria-label="Close">✕</button>
+                <button type="button" class="btn btn-icon" id="closeModal" aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
             </div>
             <form id="appForm">
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label for="company">Company</label>
-                        <input type="text" id="company" name="company" required placeholder="e.g. Google">
-                    </div>
-                    <div class="form-group">
-                        <label for="position">Position</label>
-                        <input type="text" id="position" name="position" required placeholder="e.g. Software Engineer">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" required placeholder="e.g. Stripe">
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Position</label>
+                            <input type="text" id="position" name="position" required placeholder="e.g. Frontend Engineer">
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="location">Location</label>
-                        <input type="text" id="location" name="location" placeholder="e.g. San Francisco, CA or Remote">
+                        <input type="text" id="location" name="location" placeholder="e.g. Bengaluru or Remote">
                     </div>
                     <div class="form-row">
                         <div class="form-group">
@@ -1553,75 +1958,51 @@
                             <input type="date" id="appliedDate" name="appliedDate">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="deadline">Application Deadline</label>
-                        <input type="date" id="deadline" name="deadline" title="Optional deadline for this application">
-                    </div>
-                    <div class="form-group">
-                        <label for="url">Job Posting URL</label>
-                        <input type="url" id="url" name="url" placeholder="https://...">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="deadline">Application Deadline</label>
+                            <input type="date" id="deadline" name="deadline" title="Optional deadline for this application">
+                        </div>
+                        <div class="form-group">
+                            <label for="url">Job Posting URL</label>
+                            <input type="url" id="url" name="url" placeholder="https://...">
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>Tags</label>
-                        <div id="tagsContainer"
-                            style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1);">
-                            <label class="tag-checkbox"
-                                style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-sm); background: var(--color-surface-raised); border: 1px solid var(--color-border); cursor: pointer; font-size: var(--font-size-sm); transition: all var(--transition-fast);">
-                                <input type="checkbox" name="tags" value="dream"
-                                    style="accent-color: hsl(270, 70%, 50%);"> 🌟 Dream Job
-                            </label>
-                            <label class="tag-checkbox"
-                                style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-sm); background: var(--color-surface-raised); border: 1px solid var(--color-border); cursor: pointer; font-size: var(--font-size-sm); transition: all var(--transition-fast);">
-                                <input type="checkbox" name="tags" value="referral"
-                                    style="accent-color: hsl(200, 80%, 50%);"> 🤝 Referral
-                            </label>
-                            <label class="tag-checkbox"
-                                style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-sm); background: var(--color-surface-raised); border: 1px solid var(--color-border); cursor: pointer; font-size: var(--font-size-sm); transition: all var(--transition-fast);">
-                                <input type="checkbox" name="tags" value="remote"
-                                    style="accent-color: hsl(155, 65%, 45%);"> 🏠 Remote
-                            </label>
-                            <label class="tag-checkbox"
-                                style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-sm); background: var(--color-surface-raised); border: 1px solid var(--color-border); cursor: pointer; font-size: var(--font-size-sm); transition: all var(--transition-fast);">
-                                <input type="checkbox" name="tags" value="urgent"
-                                    style="accent-color: hsl(0, 70%, 50%);"> 🔥 Urgent
-                            </label>
-                            <label class="tag-checkbox"
-                                style="display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-sm); background: var(--color-surface-raised); border: 1px solid var(--color-border); cursor: pointer; font-size: var(--font-size-sm); transition: all var(--transition-fast);">
-                                <input type="checkbox" name="tags" value="backup"
-                                    style="accent-color: hsl(45, 90%, 50%);"> 🛡️ Backup
-                            </label>
+                        <div id="tagsContainer" class="tags-grid">
+                            <label class="tag-checkbox"><input type="checkbox" name="tags" value="dream"> Dream Role</label>
+                            <label class="tag-checkbox"><input type="checkbox" name="tags" value="referral"> Referral</label>
+                            <label class="tag-checkbox"><input type="checkbox" name="tags" value="remote"> Remote</label>
+                            <label class="tag-checkbox"><input type="checkbox" name="tags" value="urgent"> Urgent</label>
+                            <label class="tag-checkbox"><input type="checkbox" name="tags" value="backup"> Backup</label>
                         </div>
                     </div>
                     <div class="form-group">
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-1);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                             <label for="notes" style="margin-bottom: 0;">Notes</label>
-                            <button type="button" id="toggleNotesPreview" onclick="toggleMarkdownPreview()"
-                                style="font-size: var(--font-size-xs); padding: 4px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); cursor: pointer; transition: all var(--transition-fast);">👁️
-                                Preview</button>
+                            <button type="button" id="toggleNotesPreview" class="notes-preview-btn" onclick="toggleMarkdownPreview()">Preview</button>
                         </div>
-                        <textarea id="notes" name="notes" placeholder="**Bold**, *italic*, - lists, [links](url)..."
-                            style="min-height: 100px;"></textarea>
-                        <div id="notesPreview"
-                            style="display: none; min-height: 100px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); font-size: var(--font-size-sm); line-height: var(--line-height-relaxed);">
-                        </div>
-                        <small
-                            style="display: block; margin-top: var(--space-1); color: var(--color-text-tertiary);">Supports:
-                            **bold**, *italic*, - lists, [link](url)</small>
+                        <textarea id="notes" name="notes" placeholder="**Bold**, *italic*, - lists, [links](url)..."></textarea>
+                        <div id="notesPreview" class="notes-preview-box"></div>
+                        <small class="form-hint">Supports **bold**, *italic*, - lists, [link](url)</small>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" style="margin-bottom: 0;">
                         <label for="resumeUrl">Resume Link</label>
-                        <div style="display: flex; gap: var(--space-2); align-items: center;">
+                        <div style="display: flex; gap: 8px; align-items: center;">
                             <input type="url" id="resumeUrl" name="resumeUrl"
                                 placeholder="https://drive.google.com/... or https://yoursite.com/resume.pdf"
-                                style="font-size: var(--font-size-sm); flex: 1;">
+                                style="flex: 1;">
                             <button type="button" id="viewResumeBtn" class="btn btn-icon"
                                 onclick="const url = document.getElementById('resumeUrl').value; if(url) window.open(url, '_blank'); else showToast('No resume link provided', false, true);"
-                                title="View Resume" style="padding: 8px 12px;">👁️</button>
+                                title="Open Resume URL" aria-label="Open Resume URL">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
                         </div>
-                        <small style="display: block; margin-top: var(--space-1); color: var(--color-text-tertiary);">
-                            Paste a link to your resume (Google Drive, Dropbox, or direct URL)
-                        </small>
+                        <small class="form-hint">Direct URL to Google Drive, Dropbox, or hosted PDF</small>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -1637,11 +2018,16 @@
 
     <!-- Delete Confirmation Modal -->
     <div class="modal-backdrop" id="confirmBackdrop">
-        <div class="confirm-modal">
-            <div class="confirm-icon">🗑️</div>
-            <h2 class="confirm-title">Delete Application?</h2>
+        <div class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+            <div class="confirm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+            </div>
+            <h2 class="confirm-title" id="confirmTitle">Delete Application?</h2>
             <p class="confirm-details" id="confirmDetails"></p>
-            <p class="confirm-message">This action cannot be undone.</p>
+            <p class="confirm-message">You can undo immediately from the notification toast.</p>
             <div class="confirm-buttons">
                 <button type="button" class="btn btn-secondary" id="confirmCancel" style="flex: 1;">Keep It</button>
                 <button type="button" class="btn btn-danger" id="confirmDelete" style="flex: 1;">Delete</button>
@@ -1651,10 +2037,15 @@
 
     <!-- Interview Modal -->
     <div class="modal-backdrop" id="interviewModalBackdrop">
-        <div class="modal-content" style="max-width: 480px;">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="interviewModalTitle">
             <div class="modal-header">
                 <h2 id="interviewModalTitle">Add Interview Round</h2>
-                <button class="btn btn-icon" id="closeInterviewModal" aria-label="Close">✕</button>
+                <button type="button" class="btn btn-icon" id="closeInterviewModal" aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
             </div>
             <form id="interviewForm">
                 <div class="modal-body">
@@ -1676,7 +2067,7 @@
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="interviewDateTime">Date & Time</label>
+                            <label for="interviewDateTime">Date &amp; Time</label>
                             <input type="datetime-local" id="interviewDateTime" name="dateTime" required>
                         </div>
                         <div class="form-group">
@@ -1694,12 +2085,12 @@
                         <div class="form-group">
                             <label for="interviewerName">Interviewer Name</label>
                             <input type="text" id="interviewerName" name="interviewerName"
-                                placeholder="e.g. John Smith">
+                                placeholder="e.g. Priya Nair">
                         </div>
                         <div class="form-group">
                             <label for="interviewerRole">Interviewer Role</label>
                             <input type="text" id="interviewerRole" name="interviewerRole"
-                                placeholder="e.g. Senior Engineer">
+                                placeholder="e.g. Staff Engineer">
                         </div>
                     </div>
                     <div class="form-group">
@@ -1707,12 +2098,12 @@
                         <textarea id="interviewNotes" name="notes" rows="2"
                             placeholder="Preparation notes, questions to ask..."></textarea>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" style="margin-bottom: 0;">
                         <label for="interviewOutcome">Outcome</label>
                         <select id="interviewOutcome" name="outcome">
-                            <option value="pending">⏳ Pending</option>
-                            <option value="passed">✅ Passed</option>
-                            <option value="failed">❌ Failed</option>
+                            <option value="pending">Pending</option>
+                            <option value="passed">Passed</option>
+                            <option value="failed">Failed</option>
                         </select>
                     </div>
                 </div>
@@ -1725,38 +2116,57 @@
     </div>
 
     <script>
-        // ===== Theme Toggle (respects system preference, persists choice) =====
+        // ===== SVG Icon Registry (zero UI emojis) =====
+        const ICONS = {
+            sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/></svg>`,
+            moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+            mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+            calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+            clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+            fileText: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+            external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`,
+            edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+            trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`
+        };
+
+        // ===== Theme Toggle (defaults to Obsidian Dark, persists choice) =====
         const THEME_KEY = 'job_tracker_theme';
         const themeToggle = document.getElementById('themeToggle');
         const authThemeToggle = document.getElementById('authThemeToggle');
+        const themeColorMeta = document.getElementById('themeColorMeta');
 
         function getPreferredTheme() {
             const saved = localStorage.getItem(THEME_KEY);
-            if (saved) return saved;
-            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (saved === 'light' || saved === 'dark') return saved;
+            return 'dark';
         }
 
         function setTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
             localStorage.setItem(THEME_KEY, theme);
-            const icon = theme === 'dark' ? '☀️' : '🌙';
-            if (themeToggle) themeToggle.textContent = icon;
-            if (authThemeToggle) authThemeToggle.textContent = icon;
+            const iconSvg = theme === 'dark' ? ICONS.sun : ICONS.moon;
+            const titleText = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+            if (themeToggle) {
+                themeToggle.innerHTML = iconSvg;
+                themeToggle.title = titleText;
+            }
+            if (authThemeToggle) {
+                authThemeToggle.innerHTML = iconSvg;
+                authThemeToggle.title = titleText;
+            }
+            if (themeColorMeta) {
+                themeColorMeta.setAttribute('content', theme === 'dark' ? '#05070a' : '#f4f3ee');
+            }
         }
 
         function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
             setTheme(current === 'dark' ? 'light' : 'dark');
         }
 
         setTheme(getPreferredTheme());
         if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
         if (authThemeToggle) authThemeToggle.addEventListener('click', toggleTheme);
-
-        // Listen for system preference changes
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (!localStorage.getItem(THEME_KEY)) setTheme(e.matches ? 'dark' : 'light');
-        });
 
         // ===== Premium Card Spotlight Effect (Mouse Tracking) =====
         (function () {
@@ -1776,12 +2186,17 @@
 
         // ===== Connection Status Indicator =====
         const statusIndicator = document.getElementById('statusIndicator');
+        function setStatusPill(stateClass, text) {
+            if (!statusIndicator) return;
+            statusIndicator.classList.remove('is-online', 'is-pending', 'is-offline');
+            statusIndicator.classList.add(stateClass);
+            const labelEl = statusIndicator.querySelector('.status-pill-text');
+            if (labelEl) labelEl.textContent = text;
+            else statusIndicator.textContent = text;
+        }
         function updateConnectionStatus() {
-            if (statusIndicator) {
-                const online = navigator.onLine;
-                statusIndicator.textContent = online ? '🟢 Online' : '🔴 Offline';
-                statusIndicator.style.color = online ? 'var(--color-accepted)' : 'var(--color-rejected)';
-            }
+            const online = navigator.onLine;
+            setStatusPill(online ? 'is-online' : 'is-offline', online ? 'Online' : 'Offline');
         }
         updateConnectionStatus();
         window.addEventListener('online', updateConnectionStatus);
@@ -1966,14 +2381,12 @@
 
         function updateSyncIndicator() {
             const pending = getPendingChanges();
-            if (statusIndicator) {
-                if (!navigator.onLine) {
-                    statusIndicator.textContent = '🔴 Offline';
-                } else if (pending.length > 0) {
-                    statusIndicator.textContent = `🟡 ${pending.length} pending`;
-                } else {
-                    statusIndicator.textContent = '🟢 Synced';
-                }
+            if (!navigator.onLine) {
+                setStatusPill('is-offline', 'Offline');
+            } else if (pending.length > 0) {
+                setStatusPill('is-pending', `${pending.length} pending`);
+            } else {
+                setStatusPill('is-online', 'Synced');
             }
         }
 
@@ -2185,11 +2598,37 @@
         }
         function generateId() { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); }); }
 
+        const TAG_META = {
+            dream: { label: 'Dream Role', color: '#818cf8' },
+            referral: { label: 'Referral', color: '#38bdf8' },
+            remote: { label: 'Remote', color: '#10b981' },
+            urgent: { label: 'Urgent', color: '#fb7185' },
+            backup: { label: 'Backup', color: '#f59e0b' }
+        };
+
+        function filterByStatus(status) {
+            filterStatus.value = filterStatus.value === status && status !== 'all' ? 'all' : status;
+            render();
+        }
+        window.filterByStatus = filterByStatus;
+
         function render() { renderStats(); renderList(); renderActivityChart(); }
         function renderStats() {
+            if (!applications.length) {
+                statsBar.innerHTML = '';
+                return;
+            }
             const counts = { wishlist: 0, applied: 0, interview: 0, offer: 0, accepted: 0, rejected: 0 };
-            applications.forEach(app => counts[app.status]++);
-            statsBar.innerHTML = Object.entries(counts).filter(([_, c]) => c > 0).map(([s, c]) => `<div class="stat"><span class="stat-dot dot-${s}"></span><span class="stat-count">${c}</span><span class="stat-label">${s}</span></div>`).join('');
+            applications.forEach(app => {
+                if (counts[app.status] !== undefined) counts[app.status]++;
+            });
+            const current = filterStatus.value;
+            const totalChip = `<button type="button" class="stat ${current === 'all' ? 'is-active' : ''}" onclick="filterByStatus('all')"><span class="stat-dot dot-accepted"></span><span class="stat-count">${applications.length}</span><span class="stat-label">total</span></button>`;
+            const stageChips = Object.entries(counts)
+                .filter(([_, c]) => c > 0)
+                .map(([s, c]) => `<button type="button" class="stat ${current === s ? 'is-active' : ''}" onclick="filterByStatus('${s}')"><span class="stat-dot dot-${s}"></span><span class="stat-count">${c}</span><span class="stat-label">${s}</span></button>`)
+                .join('');
+            statsBar.innerHTML = totalChip + stageChips;
         }
         async function renderList() {
             const filter = filterStatus.value, sort = sortBy.value;
@@ -2219,30 +2658,41 @@
 
             appList.innerHTML = filtered.map(app => {
                 const interviews = interviewsMap[app.id] || [];
-                // Only show interviews for interview/offer/accepted statuses
                 const showInterviews = ['interview', 'offer', 'accepted'].includes(app.status) && interviews.length > 0;
                 const interviewsHtml = showInterviews ? `
-                    <div class="app-interviews" style="margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--color-border);">
-                        <div style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-bottom: var(--space-2);">📅 Interviews:</div>
-                        ${interviews.map(i => `
-                            <div style="font-size: var(--font-size-sm); display: flex; gap: var(--space-2); align-items: center; margin-bottom: var(--space-1);">
-                                <span style="font-weight: 600;">R${i.round}</span>
-                                <span class="status-${i.outcome === 'passed' ? 'accepted' : i.outcome === 'failed' ? 'rejected' : 'wishlist'}" style="font-size: 10px; padding: 2px 6px; border-radius: 4px;">${i.type}</span>
-                                <span>${i.dateTime ? new Date(i.dateTime).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</span>
-                                ${i.outcome === 'passed' ? '✅' : i.outcome === 'failed' ? '❌' : '⏳'}
-                                <button onclick="event.stopPropagation(); removeInterview('${i.id}')" title="Delete interview" style="background:none;border:none;cursor:pointer;font-size:12px;opacity:0.6;">🗑️</button>
+                    <div class="app-interviews">
+                        <div class="app-interviews-title">Interview Rounds (${interviews.length})</div>
+                        ${interviews.map(i => {
+                            const outcomeKey = i.outcome === 'passed' ? 'passed' : i.outcome === 'failed' ? 'failed' : 'pending';
+                            const outcomeLabel = outcomeKey === 'passed' ? 'Passed' : outcomeKey === 'failed' ? 'Failed' : 'Pending';
+                            return `
+                            <div class="interview-row">
+                                <span class="interview-round-badge">R${i.round}</span>
+                                <span class="interview-type-pill">${escapeHtml(i.type)}</span>
+                                <span class="app-meta-item">${i.dateTime ? new Date(i.dateTime).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+                                <span class="interview-outcome is-${outcomeKey}">${outcomeLabel}</span>
+                                <button type="button" class="interview-del-btn" onclick="event.stopPropagation(); removeInterview('${i.id}')" title="Delete interview" aria-label="Delete interview">${ICONS.trash}</button>
                             </div>
-                        `).join('')}
+                        `;
+                        }).join('')}
+                    </div>
+                ` : '';
+
+                const tagsHtml = Array.isArray(app.tags) && app.tags.length > 0 ? `
+                    <div class="app-tags">
+                        ${app.tags.map(tag => {
+                            const meta = TAG_META[tag] || { label: escapeHtml(tag), color: 'var(--color-primary)' };
+                            return `<span class="tag-chip"><span class="tag-chip-dot" style="background:${meta.color};"></span>${escapeHtml(meta.label)}</span>`;
+                        }).join('')}
                     </div>
                 ` : '';
 
                 return `
                 <div class="app-card status-${app.status} ${app.status === 'interview' ? 'interview-highlight' : ''}" data-id="${app.id}">
                     <div class="app-card-main">
-                        <div class="app-company">${escapeHtml(app.company)}</div>
-                        <div class="app-position">${escapeHtml(app.position)}${app.location ? ` <span style="color: var(--color-text-tertiary);">• 📍 ${escapeHtml(app.location)}</span>` : ''}</div>
-                        <div class="app-meta">
-                            <select class="quick-status-select status-${app.status}" onchange="quickStatusChange('${app.id}', this.value)" onclick="event.stopPropagation()" title="Quick status change">
+                        <div class="app-card-head">
+                            <div class="app-company">${escapeHtml(app.company)}</div>
+                            <select class="quick-status-select status-${app.status}" onchange="quickStatusChange('${app.id}', this.value)" onclick="event.stopPropagation()" aria-label="Change status" title="Quick status change">
                                 <option value="wishlist" ${app.status === 'wishlist' ? 'selected' : ''}>Wishlist</option>
                                 <option value="applied" ${app.status === 'applied' ? 'selected' : ''}>Applied</option>
                                 <option value="interview" ${app.status === 'interview' ? 'selected' : ''}>Interview</option>
@@ -2250,17 +2700,25 @@
                                 <option value="accepted" ${app.status === 'accepted' ? 'selected' : ''}>Accepted</option>
                                 <option value="rejected" ${app.status === 'rejected' ? 'selected' : ''}>Rejected</option>
                             </select>
-                            ${app.appliedDate ? `<span class="app-meta-item">${formatDate(app.appliedDate)}</span>` : ''}
-                            ${app.resumeUrl ? `<a href="${escapeHtml(app.resumeUrl)}" target="_blank" rel="noopener" title="View Resume">📄 Resume</a>` : ''}
-                            ${app.url ? `<a href="${escapeHtml(app.url)}" target="_blank" rel="noopener">View posting →</a>` : ''}
+                        </div>
+                        <div class="app-position">
+                            <span>${escapeHtml(app.position)}</span>
+                            ${app.location ? `<span class="app-location">${ICONS.mapPin} ${escapeHtml(app.location)}</span>` : ''}
+                        </div>
+                        ${tagsHtml}
+                        <div class="app-meta">
+                            ${app.appliedDate ? `<span class="app-meta-item">${ICONS.clock} Applied ${formatDate(app.appliedDate)}</span>` : ''}
+                            ${app.deadline ? `<span class="app-meta-item is-deadline">${ICONS.calendar} Due ${formatDate(app.deadline)}</span>` : ''}
+                            ${app.resumeUrl ? `<a class="meta-link" href="${escapeHtml(app.resumeUrl)}" target="_blank" rel="noopener" title="View Resume">${ICONS.fileText} Resume</a>` : ''}
+                            ${app.url ? `<a class="meta-link" href="${escapeHtml(app.url)}" target="_blank" rel="noopener">Posting ${ICONS.external}</a>` : ''}
                         </div>
                         ${app.notes ? `<div class="app-notes">${parseMarkdown(app.notes)}</div>` : ''}
                         ${interviewsHtml}
                     </div>
                     <div class="app-card-actions">
-                        ${app.status === 'interview' ? `<button class="btn btn-icon" onclick="openInterviewModal('${app.id}')" aria-label="Add Interview" title="Add Interview">📅</button>` : ''}
-                        <button class="btn btn-icon" onclick="editApp('${app.id}')" aria-label="Edit">✏️</button>
-                        <button class="btn btn-icon" onclick="deleteApp('${app.id}')" aria-label="Delete">🗑️</button>
+                        ${app.status === 'interview' ? `<button type="button" class="btn btn-icon" onclick="openInterviewModal('${app.id}')" aria-label="Add Interview" title="Add Interview Round">${ICONS.calendar}</button>` : ''}
+                        <button type="button" class="btn btn-icon" onclick="editApp('${app.id}')" aria-label="Edit application" title="Edit">${ICONS.edit}</button>
+                        <button type="button" class="btn btn-icon btn-icon-danger" onclick="deleteApp('${app.id}')" aria-label="Delete application" title="Delete">${ICONS.trash}</button>
                     </div>
                 </div>
             `}).join('');
@@ -2291,11 +2749,11 @@
                 preview.innerHTML = parseMarkdown(textarea.value) || '<span style="color: var(--color-text-tertiary);">Nothing to preview</span>';
                 preview.style.display = 'block';
                 textarea.style.display = 'none';
-                btn.textContent = '✏️ Edit';
+                btn.textContent = 'Edit';
             } else {
                 preview.style.display = 'none';
                 textarea.style.display = 'block';
-                btn.textContent = '👁️ Preview';
+                btn.textContent = 'Preview';
             }
         }
 
@@ -2305,10 +2763,7 @@
         function setChartPeriod(period) {
             currentChartPeriod = period;
             document.querySelectorAll('.chart-period-btn').forEach(btn => {
-                const isActive = btn.dataset.period === period;
-                btn.style.background = isActive ? 'var(--color-primary)' : 'var(--color-surface-raised)';
-                btn.style.color = isActive ? 'white' : 'inherit';
-                btn.style.borderColor = isActive ? 'var(--color-primary)' : 'var(--color-border)';
+                btn.classList.toggle('active', btn.dataset.period === period);
             });
             renderActivityChart();
         }
@@ -2317,17 +2772,15 @@
             const chartEl = document.getElementById('activityChart');
             const legendEl = document.getElementById('chartLegend');
             if (!chartEl || !applications.length) {
-                if (chartEl) chartEl.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--color-text-tertiary); font-size: var(--font-size-sm);">No data to display</div>';
+                if (chartEl) chartEl.innerHTML = '<div class="cf-chart-empty">No activity logged for this range</div>';
                 if (legendEl) legendEl.innerHTML = '';
                 return;
             }
 
             const now = new Date();
             let buckets = [];
-            let labels = [];
 
             if (currentChartPeriod === 'daily') {
-                // Last 7 days
                 for (let i = 6; i >= 0; i--) {
                     const d = new Date(now); d.setDate(d.getDate() - i);
                     const key = d.toISOString().split('T')[0];
@@ -2335,14 +2788,14 @@
                     buckets.push({ key, label, count: 0 });
                 }
             } else if (currentChartPeriod === 'weekly') {
-                // Last 4 weeks
                 for (let i = 3; i >= 0; i--) {
                     const weekStart = new Date(now); weekStart.setDate(weekStart.getDate() - (i * 7) - weekStart.getDay());
+                    weekStart.setHours(0, 0, 0, 0);
                     const weekEnd = new Date(weekStart); weekEnd.setDate(weekEnd.getDate() + 6);
-                    buckets.push({ start: weekStart, end: weekEnd, label: `Week ${4 - i}`, count: 0 });
+                    weekEnd.setHours(23, 59, 59, 999);
+                    buckets.push({ start: weekStart, end: weekEnd, label: `W${4 - i}`, count: 0 });
                 }
             } else {
-                // Last 6 months
                 for (let i = 5; i >= 0; i--) {
                     const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
                     const label = d.toLocaleDateString(undefined, { month: 'short' });
@@ -2350,7 +2803,6 @@
                 }
             }
 
-            // Count applications per bucket
             applications.forEach(app => {
                 const created = new Date(app.createdAt);
                 buckets.forEach(b => {
@@ -2365,30 +2817,26 @@
             });
 
             const maxCount = Math.max(...buckets.map(b => b.count), 1);
-            const barWidth = Math.floor(100 / buckets.length) - 2;
-            const chartHeight = 120;
+            chartEl.innerHTML = `<div class="cf-chart-bars">${buckets.map(b => {
+                const pct = b.count > 0 ? Math.max(10, Math.round((b.count / maxCount) * 100)) : 0;
+                return `
+                    <div class="cf-chart-col" title="${b.label}: ${b.count} applications">
+                        <div class="cf-chart-track">
+                            ${b.count > 0 ? `<span class="cf-chart-count">${b.count}</span>` : ''}
+                            <div class="cf-chart-bar ${b.count === 0 ? 'is-zero' : ''}" style="height: ${pct}%;"></div>
+                        </div>
+                        <span class="cf-chart-label">${b.label}</span>
+                    </div>
+                `;
+            }).join('')}</div>`;
 
-            // Build SVG
-            let svg = `<svg width="100%" height="${chartHeight}" viewBox="0 0 100 ${chartHeight}" preserveAspectRatio="none" style="overflow: visible;">`;
-            buckets.forEach((b, i) => {
-                const barHeight = (b.count / maxCount) * (chartHeight - 20);
-                const x = i * (100 / buckets.length) + 1;
-                const y = chartHeight - barHeight - 15;
-                const color = `hsl(var(--hue-primary), 70%, ${55 + (i % 2) * 10}%)`;
-                svg += `<rect x="${x}%" y="${y}" width="${barWidth}%" height="${barHeight}" rx="3" fill="${color}" style="transition: all 0.3s;"><title>${b.label}: ${b.count}</title></rect>`;
-                svg += `<text x="${x + barWidth / 2}%" y="${chartHeight - 2}" text-anchor="middle" font-size="8" fill="var(--color-text-secondary)">${b.label}</text>`;
-                if (b.count > 0) svg += `<text x="${x + barWidth / 2}%" y="${y - 3}" text-anchor="middle" font-size="7" fill="var(--color-text-secondary)">${b.count}</text>`;
-            });
-            svg += '</svg>';
-            chartEl.innerHTML = svg;
-
-            // Legend
             const total = buckets.reduce((sum, b) => sum + b.count, 0);
-            legendEl.innerHTML = `<span>Total: <strong>${total}</strong> applications</span><span>Avg: <strong>${(total / buckets.length).toFixed(1)}</strong> per ${currentChartPeriod === 'daily' ? 'day' : currentChartPeriod === 'weekly' ? 'week' : 'month'}</span>`;
+            const unit = currentChartPeriod === 'daily' ? 'day' : currentChartPeriod === 'weekly' ? 'week' : 'month';
+            legendEl.innerHTML = `<span>Total: <strong>${total}</strong> in window</span><span>Avg: <strong>${(total / buckets.length).toFixed(1)}</strong> / ${unit}</span>`;
         }
 
         function openModal(isEdit = false) { modalTitle.textContent = isEdit ? 'Edit Application' : 'Add Application'; document.getElementById('saveBtn').textContent = isEdit ? 'Save Changes' : 'Save Application'; modalBackdrop.classList.add('active'); document.getElementById('company').focus(); }
-        function closeModal() { modalBackdrop.classList.remove('active'); appForm.reset(); editingId = null; }
+        function closeModal() { modalBackdrop.classList.remove('active'); if (notesPreviewMode) toggleMarkdownPreview(); appForm.reset(); editingId = null; }
 
         // Quick status change from card dropdown
         async function quickStatusChange(id, newStatus) {
@@ -2553,21 +3001,20 @@
         document.getElementById('syncBtn').addEventListener('click', async () => {
             const btn = document.getElementById('syncBtn');
             btn.disabled = true;
-            btn.textContent = '⏳';
+            btn.classList.add('is-syncing');
             showToast('Syncing...');
             try {
                 await syncToCloud();
                 await syncFromCloud();
-                // Resume sync no longer needed - using simple URL links now
                 applications = await getAllLocal();
                 render();
-                showToast('✓ Synced successfully');
+                showToast('Synced successfully');
             } catch (e) {
                 console.error('Manual sync failed:', e);
                 showToast('Sync failed', false, true);
             } finally {
                 btn.disabled = false;
-                btn.textContent = '🔄';
+                btn.classList.remove('is-syncing');
             }
         });
 
@@ -2582,22 +3029,22 @@
         let notesAutoSaveTimeout = null;
         const notesField = document.getElementById('notes');
         const notesSaveIndicator = document.createElement('span');
-        notesSaveIndicator.style.cssText = 'font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-left: var(--space-2); opacity: 0; transition: opacity 0.2s;';
+        notesSaveIndicator.style.cssText = 'font-family: var(--font-mono); font-size: 11px; color: var(--color-text-tertiary); margin-left: 8px; opacity: 0; transition: opacity 0.2s;';
         notesField.parentElement.querySelector('label').appendChild(notesSaveIndicator);
 
         notesField.addEventListener('input', () => {
             if (!editingId) return; // Only auto-save when editing existing
 
             clearTimeout(notesAutoSaveTimeout);
-            notesSaveIndicator.textContent = '(typing...)';
+            notesSaveIndicator.textContent = 'typing...';
             notesSaveIndicator.style.opacity = '1';
 
             notesAutoSaveTimeout = setTimeout(async () => {
                 const data = Object.fromEntries(new FormData(appForm));
                 await updateApplication(editingId, data);
-                notesSaveIndicator.textContent = '✓ saved';
+                notesSaveIndicator.textContent = 'saved';
                 setTimeout(() => { notesSaveIndicator.style.opacity = '0'; }, 1500);
-            }, 1000); // Save after 1 second of no typing
+            }, 1000);
         });
 
         // ===== Search Input (Debounced) =====
@@ -2610,7 +3057,13 @@
         filterStatus.addEventListener('change', render);
         sortBy.addEventListener('change', render);
         toastUndo.addEventListener('click', undoDelete);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalBackdrop.classList.contains('active')) closeModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (modalBackdrop.classList.contains('active')) closeModal();
+                if (confirmBackdrop.classList.contains('active')) hideConfirmDelete();
+                if (interviewModalBackdrop.classList.contains('active')) closeInterviewModal();
+            }
+        });
 
         if (getToken()) showApp(); else showAuth();
 
@@ -2635,11 +3088,11 @@
 
         document.addEventListener('touchend', async () => {
             if (isPulling) {
-                pullIndicator.textContent = '↻ Refreshing...';
+                pullIndicator.textContent = 'Refreshing pipeline...';
                 await syncFromCloud();
                 render();
                 showToast('Refreshed');
-                pullIndicator.textContent = '↻ Pull to refresh';
+                pullIndicator.textContent = 'Pull to refresh';
             }
             pullIndicator.classList.remove('visible');
             touchStartY = 0;
@@ -2775,14 +3228,21 @@
             const banner = document.createElement('div');
             banner.id = 'pwaInstallBanner';
             banner.innerHTML = `
-                <div style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 400px; margin: 0 auto; padding: var(--space-4); background: linear-gradient(135deg, hsl(var(--hue-primary), 91%, 60%), hsl(var(--hue-primary), 91%, 45%)); color: white; border-radius: var(--radius-md); box-shadow: var(--shadow-xl); z-index: 9999; display: flex; align-items: center; gap: var(--space-3);">
-                    <span style="font-size: 2rem;">📋</span>
-                    <div style="flex: 1;">
-                        <strong>Install JobTracker</strong>
-                        <p style="margin: 0; font-size: var(--font-size-sm); opacity: 0.9;">Add to home screen for offline access</p>
+                <div style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 420px; margin: 0 auto; padding: 14px 16px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border-hover); border-radius: var(--radius-md); box-shadow: var(--shadow-modal); z-index: 9999; display: flex; align-items: center; gap: 12px;">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 7h16M4 12h10M4 17h13" />
+                            <circle cx="19" cy="12" r="2" fill="currentColor" stroke="none" />
+                        </svg>
                     </div>
-                    <button onclick="installPWA()" style="padding: 8px 16px; background: white; color: hsl(var(--hue-primary), 91%, 45%); border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer;">Install</button>
-                    <button onclick="dismissInstallBanner()" style="padding: 8px; background: transparent; border: none; color: white; cursor: pointer; font-size: 1.2rem;">✕</button>
+                    <div style="flex: 1; min-width: 0;">
+                        <strong style="display: block; font-size: 13px;">Install CareerFlow</strong>
+                        <p style="margin: 0; font-size: 12px; color: var(--color-text-secondary);">Add to home screen for offline access</p>
+                    </div>
+                    <button type="button" onclick="installPWA()" class="btn btn-primary" style="min-height: 34px; padding: 0 12px;">Install</button>
+                    <button type="button" onclick="dismissInstallBanner()" class="btn btn-icon" style="width: 34px; min-width: 34px; height: 34px; min-height: 34px;" aria-label="Dismiss install banner">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
                 </div>
             `;
             document.body.appendChild(banner);

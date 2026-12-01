@@ -1,27 +1,27 @@
 {
-    "name": "JobTracker",
-    "short_name": "JobTracker",
-    "description": "Track your job applications with a beautiful, offline-first progressive web app",
+    "name": "CareerFlow — Application Pipeline",
+    "short_name": "CareerFlow",
+    "description": "Track your job applications, interview rounds, and offers in an offline-first workspace.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#0f172a",
-    "theme_color": "#6366f1",
+    "background_color": "#05070a",
+    "theme_color": "#05070a",
     "orientation": "any",
     "icons": [
         {
-            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' width='100' height='100' rx='20'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-size='60'>📋</text></svg>",
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230c1018' stroke='%2317d4b8' stroke-width='4' x='4' y='4' width='92' height='92' rx='22'/><path d='M28 34h44M28 50h30M28 66h38' stroke='%2317d4b8' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='6' fill='%2317d4b8'/></svg>",
             "sizes": "any",
             "type": "image/svg+xml",
             "purpose": "any"
         },
         {
-            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' width='100' height='100' rx='20'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-size='60'>📋</text></svg>",
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230c1018' stroke='%2317d4b8' stroke-width='4' x='4' y='4' width='92' height='92' rx='22'/><path d='M28 34h44M28 50h30M28 66h38' stroke='%2317d4b8' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='6' fill='%2317d4b8'/></svg>",
             "sizes": "192x192",
             "type": "image/svg+xml",
             "purpose": "maskable"
         },
         {
-            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' width='100' height='100' rx='20'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-size='60'>📋</text></svg>",
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230c1018' stroke='%2317d4b8' stroke-width='4' x='4' y='4' width='92' height='92' rx='22'/><path d='M28 34h44M28 50h30M28 66h38' stroke='%2317d4b8' stroke-width='7' stroke-linecap='round'/><circle cx='70' cy='50' r='6' fill='%2317d4b8'/></svg>",
             "sizes": "512x512",
             "type": "image/svg+xml",
             "purpose": "maskable"
